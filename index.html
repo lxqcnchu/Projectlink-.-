@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday tool for students: calm, trustworthy, precise
-   IDEA a campus notice board turned into a filing system of real people and real deadlines
-   PICTURE the live product itself: team cards with match scores, joined by the two-dot link motif
-   COLOUR warm paper canvas, white cards, ProjectLink green for action, marigold only for attention
-   TYPE Noto Serif TC for public headlines; Inter + Noto Sans TC for the app
-   LAYOUT desktop header + 1120 column; phone: one column, bottom nav, sticky CTA */
+/* 語氣：給學生用的日常工具，沉穩、可信、精準
+   概念：校園公告欄變成一套整理真實人物與真實截止日的資料系統
+   主視覺：產品本身，附契合度的隊伍卡片，以「兩點相連」圖形串起
+   色彩：溫暖紙色背景、白色卡片、ProjectLink 綠代表行動、薑黃色只用於提醒
+   字體：公開頁標題用 Noto Serif TC；應用程式用 Inter + Noto Sans TC
+   版面：桌機為頁首 + 1120 寬內容欄；手機為單欄、底部導覽列、底部固定 CTA */
 :root{color-scheme:light dark;
 --canvas:light-dark(#f6f5f1,#121413);--surface:light-dark(#ffffff,#1b1e1d);--sunken:light-dark(#efeee8,#0e100f);
 --line:light-dark(#e3e1d9,#2b2f2d);--line-s:light-dark(#8d8a80,#6c706a);--ink:light-dark(#17191a,#ecebe5);
@@ -122,7 +122,7 @@ textarea.inp{height:auto;padding:10px 12px;min-height:96px;resize:vertical;line-
 .stars{display:flex;gap:4px}
 .stars button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-s);background:var(--surface);cursor:pointer;font-size:18px;color:var(--subtle)}
 .stars button.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-t)}
-/* landing */
+/* 首頁 */
 .hero{display:grid;gap:40px;padding:48px 0 56px;align-items:center}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:72px 0 80px}}
 .dsp{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,48px);line-height:1.17;letter-spacing:-.01em;text-wrap:balance}
@@ -148,7 +148,7 @@ textarea.inp{height:auto;padding:10px 12px;min-height:96px;resize:vertical;line-
 .bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:13px}
 .bar i{display:block;height:8px;border-radius:4px;background:var(--brand)}
 .bar span:last-child{text-align:right}
-/* bottom nav + sheets */
+/* 底部導覽列與彈出面板 */
 .bn{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:repeat(4,1fr);height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line)}
 .bn button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--muted);cursor:pointer;position:relative}
 .bn button.on{color:var(--brand);font-weight:600}
@@ -172,7 +172,7 @@ summary::after{content:"+";color:var(--muted)}details[open] summary::after{conte
 details p{margin-top:8px;color:var(--muted)}
 .note{font-size:12px;color:var(--subtle)}
 .codebox{background:var(--acc-soft);color:var(--acc-t);border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:20px}
-/* phone composition: 44px targets, tighter rhythm, key facts first */
+/* 手機版：點擊範圍 44px、節奏更緊湊、關鍵資訊優先 */
 .logo{min-height:44px}
 .hd-r .logo .av{width:36px;height:36px}
 .ctitle,.h1,.h2,.dsp,.msg,.codebox b,#app b{overflow-wrap:anywhere}

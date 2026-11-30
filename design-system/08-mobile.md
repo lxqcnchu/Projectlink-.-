@@ -1,21 +1,21 @@
-# Responsive trên mobile
+# 手機版響應式設計
 
-Phần lớn sinh viên sẽ mở ProjectLink từ link trong nhóm Line, tức là trên điện thoại. Vì vậy **mobile là bản thiết kế gốc**, desktop là bản mở rộng.
+大部分學生會從 Line 群組裡的連結打開 ProjectLink，也就是在手機上。因此**手機版是原始設計**，桌機版是延伸。
 
-## Điểm ngắt
+## 斷點
 
-| Khoảng | Thay đổi |
+| 寬度 | 變化 |
 |---|---|
-| < 768 (`bp-md`) | 1 cột, lề 16px, thanh điều hướng dưới, CTA dính đáy |
-| 768–1023 | Lưới thẻ 2 cột, header đầy đủ, ẩn thanh điều hướng dưới |
-| ≥ 1024 (`bp-lg`) | Lưới thẻ 3 cột, trang chi tiết 8 + 4 cột với cột hành động dính |
+| < 768（`bp-md`） | 單欄、16px 邊界、底部導覽列、CTA 固定在底部 |
+| 768–1023 | 卡片 2 欄、完整頁首、隱藏底部導覽列 |
+| ≥ 1024（`bp-lg`） | 卡片 3 欄，詳情頁為 8 + 4 欄並附固定行動欄 |
 
-## Quy tắc mobile
+## 手機規則
 
-- **Vùng chạm ≥ 44px** (`touch-min`). Nút và ô nhập cao 48px (`control-lg`). Ô nhập dùng chữ 16px để iOS không tự phóng to.
-- **Thanh điều hướng dưới**: 4 mục (比賽 · 推薦 · 訊息 · 我的), cao 56px cộng `safe-area-inset-bottom`. Mục đang chọn dùng màu `brand`; chấm đỏ số thông báo đặt trên icon Tin nhắn.
-- **CTA chính dính đáy** trên trang chi tiết, nằm *trên* thanh điều hướng. Trên trang chi tiết thì ẩn thanh điều hướng để chỉ còn một thanh đáy.
-- **Bộ lọc** là một hàng chip cuộn ngang. Danh sách lọc dài mở trong bottom sheet, không dùng dropdown.
-- **Header** cao 56px: tiêu đề trang ở giữa, nút quay lại bên trái. Không dùng menu hamburger vì đã có thanh điều hướng dưới.
-- **Thứ tự nội dung** khi gộp từ 2 cột thành 1: thông số then chốt (% phù hợp, hạn nộp, vai trò thiếu) lên đầu, mô tả dài xuống sau.
-- **Chữ thu nhỏ theo thang mobile** trong mục Typography; `body` giữ nguyên 15px.
+- **點擊範圍 ≥ 44px**（`touch-min`）。按鈕與輸入框高 48px（`control-lg`）。輸入框文字 16px，避免 iOS 自動放大。
+- **底部導覽列**：4 個項目（比賽 · 推薦 · 訊息 · 我的），高 56px 加上 `safe-area-inset-bottom`。目前所在項目使用 `brand` 色；訊息圖示上顯示紅點數字。
+- **主要 CTA 固定在底部**，位於詳情頁的導覽列*上方*。詳情頁會隱藏導覽列，讓底部只保留一條固定列。
+- **篩選器** 是一排可左右滑動的標籤。較長的篩選清單在底部面板中開啟，不使用下拉選單。
+- **頁首** 高 56px：頁面標題置中，返回鍵在左側。因為已有底部導覽，不使用漢堡選單。
+- **內容順序**：從 2 欄合併為 1 欄時，關鍵資訊（契合度、截止日、缺少的角色）放最前面，長篇描述放後面。
+- **文字依照〈字體〉章節的手機字級縮小**；`body` 維持 15px。

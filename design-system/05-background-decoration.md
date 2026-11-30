@@ -1,26 +1,26 @@
-# Nền và chi tiết trang trí
+# 背景與裝飾
 
-Trang trí trong ProjectLink có **một** nguồn gốc duy nhất: ý tưởng "nối hai điểm". Mọi chi tiết khác bị loại bỏ.
+ProjectLink 的裝飾只有**一個**來源：「連接兩個點」的概念，其他細節一律刪除。
 
-## Nền
+## 背景
 
-- **`canvas` (#f6f5f1)**: giấy ấm, phẳng, không họa tiết, không gradient. Thẻ trắng nổi lên nhờ chênh sáng nhẹ và viền, không cần bóng.
-- **`surface-sunken`** để tạo nhịp giữa các section trên trang công khai: section xen kẽ canvas / sunken, tràn hết chiều ngang, không bo góc.
-- **Theme tối** dùng cùng cấu trúc. Nền là `#121413` (đen ấm, hơi xanh), không dùng đen tuyệt đối.
+- **`canvas`（#f6f5f1）**：溫暖的紙色，平面，沒有紋理，也沒有漸層。白色卡片靠微小的明度差與邊框浮現出來，不需要陰影。
+- **`surface-sunken`**：用來在公開頁面製造節奏，區段在 canvas 與 sunken 之間交替，滿版寬度、不加圓角。
+- **深色主題** 使用相同結構，背景為 `#121413`（帶點綠的暖黑），不使用純黑。
 
-## Motif "liên kết"
+## 「連結」圖形
 
-Hai chấm tròn nối nhau bằng một đường thẳng mảnh: hai người, một đội.
+兩個圓點以一條細直線相連：兩個人，一支隊伍。
 
-- Chấm đường kính 8–12px, đường 1.5px, màu `brand` hoặc `line-strong`.
-- **Chỉ dùng ở ba nơi**: hero trang chủ (một cụm nhỏ bên phải tiêu đề, gồm 5–9 chấm nối thành mạng), trạng thái trống, và dấu đi kèm wordmark.
-- Không dùng làm hình nền lặp lại, không animate, không đặt sau chữ.
+- 圓點直徑 8–12px，線條 1.5px，顏色為 `brand` 或 `line-strong`。
+- **只在三個地方使用**：首頁主視覺（標題右側的一小組圖形，5–9 個點連成網絡）、空白狀態，以及文字標誌旁的符號。
+- 不作為重複背景圖、不加動畫、不放在文字後面。
 
-## Đường kẻ
+## 線條
 
-- Viền và đường phân cách đều 1px `line`.
-- Thay khung bao quanh bằng đường phân cách ngang khi chỉ cần tách nội dung.
+- 邊框與分隔線皆為 1px `line`。
+- 只需要分開內容時，用水平分隔線取代把內容框起來。
 
-## Không dùng
+## 不使用
 
-Gradient trang trí, glassmorphism hay blur nền, blob hữu cơ, hạt lấp lánh, bóng đổ màu, khung viền trái màu, icon trang trí trong ô tròn màu ở mọi tiêu đề.
+裝飾性漸層、毛玻璃或背景模糊、有機形狀色塊、閃亮粒子、彩色陰影、左側彩色邊條、每個標題前都加一個彩色圓圈圖示。

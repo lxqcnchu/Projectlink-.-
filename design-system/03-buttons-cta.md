@@ -1,29 +1,29 @@
-# Nút và CTA
+# 按鈕與 CTA
 
-Nút là nơi người dùng ra quyết định, nên hệ thống nút phải có thứ bậc rõ ràng nhưng không ồn.
+按鈕是使用者做決定的地方，所以按鈕系統要有清楚的層級，但不能吵雜。
 
-| Loại | Giao diện | Khi nào dùng |
+| 類型 | 外觀 | 使用時機 |
 |---|---|---|
-| **Primary** | Nền `brand`, chữ `on-brand`, 600 | Hành động chính của màn hình. **Tối đa 1 lần trên mỗi khung nhìn.** |
-| **Secondary** | Nền `surface`, viền 1px `line-strong`, chữ `ink` | Hành động thay thế ("Xem đội", "Lưu"). |
-| **Ghost** | Không nền, chữ `brand` | Hành động cấp ba, link trong thẻ ("Xem tất cả"). |
-| **Danger** | Viền `danger`, chữ `danger` | Báo cáo, rời đội. Không bao giờ dùng nền đặc. |
+| **Primary** | `brand` 底、`on-brand` 文字、600 字重 | 畫面的主要動作。**每個可視範圍最多 1 個。** |
+| **Secondary** | `surface` 底、1px `line-strong` 邊框、`ink` 文字 | 替代動作（「查看隊伍」、「收藏」）。 |
+| **Ghost** | 無底色、`brand` 文字 | 第三層動作、卡片內的連結（「查看全部」）。 |
+| **Danger** | `danger` 邊框、`danger` 文字 | 檢舉、退出隊伍。永遠不使用實心底色。 |
 
-## Kích thước
+## 尺寸
 
-- `control-lg` 48px: CTA chính, và **mọi nút trên mobile**.
-- `control-md` 40px: mặc định trên desktop.
-- `control-sm` 32px: nút trong thẻ trên desktop. Vùng chạm vẫn tối thiểu 44px.
-- Padding ngang: 16px (sm), 20px (md), 24px (lg). Bo góc `radius-md`.
+- `control-lg` 48px：主要 CTA，以及**手機上的所有按鈕**。
+- `control-md` 40px：桌機預設。
+- `control-sm` 32px：桌機卡片內的按鈕；點擊範圍仍至少 44px。
+- 左右內距：16px（sm）、20px（md）、24px（lg）。圓角 `radius-md`。
 
-## Viết nhãn CTA
+## CTA 文案
 
-- **Động từ đi trước, nói rõ kết quả**: 「用學校信箱註冊」(Đăng ký bằng email trường), 「申請加入」(Ứng tuyển), 「發布招募」(Đăng tin tuyển). Tránh 「開始」「了解更多」 vì không cho biết điều gì sẽ xảy ra.
-- Tối đa 6 chữ Hán. Không dùng dấu chấm than, không dùng emoji.
-- Mũi tên → chỉ dùng khi nút đưa sang trang khác ở trang công khai, không dùng trong form.
+- **動詞開頭，說清楚結果**：「用學校信箱註冊」、「申請加入」、「發布招募」。避免「開始」、「了解更多」，因為使用者無從得知按下去會發生什麼。
+- 最多 6 個字。不使用驚嘆號，不使用 emoji。
+- 箭頭 → 只用在公開頁面中會跳到其他頁的按鈕，表單內不使用。
 
-## Vị trí CTA
+## CTA 位置
 
-- **Desktop**: CTA chính nằm trong cột hành động dính bên phải, hoặc cuối form căn phải.
-- **Mobile**: CTA chính nằm trên thanh dính đáy, rộng toàn màn hình, cách mép 16px, có `safe-area-inset-bottom`.
-- Nút phụ luôn đứng **trước** nút chính (bên trái, hoặc phía trên trên mobile), để nút chính luôn ở cùng một vị trí.
+- **桌機**：主要 CTA 放在右側固定行動欄，或表單底部靠右。
+- **手機**：主要 CTA 放在底部固定列，滿版寬度，距邊緣 16px，並加上 `safe-area-inset-bottom`。
+- 次要按鈕永遠在主要按鈕**之前**（左側，或手機上的上方），讓主要按鈕始終固定在同一個位置。

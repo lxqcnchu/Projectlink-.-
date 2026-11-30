@@ -1,31 +1,31 @@
-# Card và hộp nội dung
+# 卡片與內容容器
 
-Thẻ là đơn vị chính của sản phẩm: một cuộc thi, một đội, một người. Thẻ được thiết kế như một **phiếu thông tin** có thứ tự đọc cố định, không phải một ô trang trí.
+卡片是產品的主要單位：一場比賽、一支隊伍、一個人。卡片被設計成閱讀順序固定的**資訊表單**，而不是裝飾用的方格。
 
-## Giải phẫu thẻ
+## 卡片結構
 
 ```
-┌──────────────────────────────────────┐  surface · viền 1px line · radius-lg
-│ label (ink-muted)            badge   │  ← ngữ cảnh: ban tổ chức / trạng thái
-│ h3 Tiêu đề                           │  ← điều người dùng tìm
-│ small metadata · metadata            │  ← hạn nộp, giờ/tuần
-│ [tag] [tag] [tag]                    │  ← vai trò thiếu / kỹ năng
-│ ──────────────────────────────────── │  line, chỉ khi có footer
-│ thông tin phụ              hành động │  ← số đội, avatar | nút phụ
+┌──────────────────────────────────────┐  surface · 1px line 邊框 · radius-lg
+│ label（ink-muted）            徽章   │  ← 情境：主辦單位／狀態
+│ h3 標題                              │  ← 使用者要找的東西
+│ small 補充資訊 · 補充資訊            │  ← 截止日、每週時數
+│ [標籤] [標籤] [標籤]                 │  ← 缺少的角色／專長
+│ ──────────────────────────────────── │  line，只在有頁尾時出現
+│ 次要資訊                   動作      │  ← 隊伍數、頭像 | 次要按鈕
 └──────────────────────────────────────┘
 ```
 
-- Padding `space-4` (mobile) / `space-5` (desktop). Khoảng cách giữa các dòng là `space-3`.
-- **Cả thẻ bấm được** khi nó chỉ dẫn đến một nơi. Khi đó không đặt thêm nút "Xem" bên trong. Nếu thẻ có hai hành động khác nhau, thẻ không bấm được và dùng nút riêng.
-- **Độ cao các thẻ trong cùng một lưới bằng nhau.** Footer luôn dính đáy thẻ. Tiêu đề tối đa 2 dòng, mô tả tối đa 2 dòng, cắt bằng dấu "…".
+- 內距 `space-4`（手機）／`space-5`（桌機），各行間距 `space-3`。
+- **整張卡片可點擊**：當它只通往一個地方時，就不要在裡面再放「查看」按鈕。如果卡片有兩個不同的動作，卡片本身不可點擊，改用獨立按鈕。
+- **同一格線中的卡片高度一致。** 頁尾永遠貼齊卡片底部。標題最多 2 行、描述最多 2 行，超出以「…」截斷。
 
-## Các loại hộp
+## 容器類型
 
-| Hộp | Giao diện | Dùng cho |
+| 容器 | 外觀 | 用途 |
 |---|---|---|
-| Thẻ | `surface`, viền `line`, `radius-lg` | Cuộc thi, đội, hồ sơ |
-| Khối chìm | `surface-sunken`, không viền, `radius-md` | Nhóm thông số trong thẻ hoặc trang (giờ/tuần, mục tiêu), khu bộ lọc |
-| Khối lý do | `brand-soft`, chữ `brand-text`, `radius-md` | "Vì sao bạn phù hợp", chỉ dùng cho nội dung gợi ý |
-| Thông báo | `accent-soft` hoặc `danger-soft`, icon + 1 câu | Hạn chót gần, lỗi |
+| 卡片 | `surface`、`line` 邊框、`radius-lg` | 比賽、隊伍、個人檔案 |
+| 凹陷區塊 | `surface-sunken`、無邊框、`radius-md` | 卡片或頁面內的一組數據（每週時數、目標）、篩選區 |
+| 理由區塊 | `brand-soft`、`brand-text` 文字、`radius-md` | 「你為什麼適合」，只用於推薦內容 |
+| 提示 | `accent-soft` 或 `danger-soft`、圖示 + 1 句話 | 截止日將近、錯誤 |
 
-Không dùng thẻ lồng trong thẻ. Bên trong một thẻ, nhóm nội dung bằng khối chìm hoặc bằng khoảng cách.
+不使用卡片中再套卡片。卡片內部用凹陷區塊或間距來分組內容。

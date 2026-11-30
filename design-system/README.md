@@ -1,27 +1,27 @@
 # ProjectLink
 
-ProjectLink giúp sinh viên tìm đồng đội thật, đáng tin và có trách nhiệm cho một cuộc thi cụ thể. Giao diện phải gợi cảm giác của một **công cụ đáng tin**: bình tĩnh, rõ ràng, có chủ đích. Nó không phải một mạng xã hội ồn ào hay một trang landing "startup" bóng bẩy.
+ProjectLink 幫助大學生為特定比賽找到真實、可信、負責任的隊友。介面要給人**值得信賴的工具**的感覺：沉穩、清楚、有目的，而不是喧鬧的社群網站，也不是浮誇的新創形象頁。
 
-Hệ thống này là hướng thiết kế cho MVP (web, ưu tiên mobile, giao diện tiếng Trung phồn thể).
+本系統是 MVP 的設計方向（網頁、手機優先、繁體中文介面）。
 
-## Năm nguyên tắc
+## 五個原則
 
-1. **Thông tin trước, trang trí sau.** Người dùng đến để quyết định "có nên vào đội này không". Hạn nộp, vai trò còn thiếu, số giờ/tuần và % phù hợp luôn là thứ được nhìn thấy đầu tiên.
-2. **Một màu, một ý nghĩa.** `brand` (xanh ProjectLink) là màu của hành động và lựa chọn. `accent` (vàng nghệ) là màu của sự chú ý. Không màu nào được dùng chỉ để "cho đẹp".
-3. **Viền thay cho bóng.** Thẻ nằm trên nền giấy ấm (`canvas`) với viền 1px (`line`). Bóng đổ chỉ xuất hiện khi có tương tác (hover) hoặc khi có lớp phủ.
-4. **Mỗi màn hình một CTA chính.** Chỉ một nút `brand` trên mỗi khung nhìn. Mọi hành động khác là nút phụ hoặc link.
-5. **Tin cậy hiện ra bằng chi tiết thật.** Không dùng ảnh minh họa người 3D, không dùng emoji, không dùng huy hiệu giả. Chỉ dùng tên trường đã xác minh, điểm đánh giá thật và số liệu thật.
+1. **資訊優先，裝飾其次。** 使用者來這裡是為了決定「要不要加入這支隊伍」。截止日、缺少的角色、每週投入時數與契合度，永遠是最先被看到的資訊。
+2. **一種顏色，一種意義。** `brand`（ProjectLink 綠）是行動與選取的顏色；`accent`（薑黃色）是提醒注意的顏色。沒有任何顏色只為了「好看」而使用。
+3. **以邊框取代陰影。** 卡片放在溫暖的紙色背景（`canvas`）上，搭配 1px 邊框（`line`）。陰影只在互動（hover）或浮層出現時使用。
+4. **每個畫面只有一個主要 CTA。** 每個可視範圍內最多一個 `brand` 按鈕，其他動作都是次要按鈕或連結。
+5. **信任來自真實的細節。** 不使用 3D 人物插圖、不使用 emoji、不放假徽章；只呈現已驗證的學校信箱、真實評價與真實數據。
 
-## Cách dùng hệ thống
+## 如何使用本系統
 
-- **Màu**: token ngữ nghĩa với hai theme sáng/tối. Theme sáng là chuẩn. Chữ trên nền `brand` luôn là `on-brand`; chữ trên `brand-soft` là `brand-text`; chữ trên `accent-soft` là `accent-text`.
-- **Chữ**: `Inter` cho Latin và chữ số, `Noto Sans TC` cho chữ Hán (cùng một stack `--font-sans`). `Noto Serif TC` (`--font-display`) chỉ dùng cho tiêu đề lớn trên trang công khai. Cả ba font tải từ Google Fonts.
-- **Khoảng cách**: thang 4px (`space-1`…`space-9`). **Bo góc**: 3 mức cùng một mức pill.
-- **Thành phần**: các class `pl-*` nằm trong `components/bundle.css`, mỗi thành phần có hướng dẫn riêng.
-- **Logo**: chưa có logo. Tạm dùng chữ "ProjectLink" bằng `--font-sans` 600, kèm dấu hai chấm nối (xem *Nền và chi tiết trang trí*).
+- **顏色**：語意化 token，分為淺色與深色兩種主題，以淺色為基準。`brand` 底上的文字一律使用 `on-brand`；`brand-soft` 底上使用 `brand-text`；`accent-soft` 底上使用 `accent-text`。
+- **字體**：拉丁字母與數字使用 `Inter`，中文使用 `Noto Sans TC`（兩者同屬 `--font-sans`）。`Noto Serif TC`（`--font-display`）只用於公開頁面的大標題。三種字體皆由 Google Fonts 載入。
+- **間距**：以 4px 為單位（`space-1`…`space-9`）。**圓角**：三個等級，加上一個膠囊形。
+- **元件**：`pl-*` class 位於 `components/bundle.css`，每個元件都有各自的使用說明。
+- **Logo**：目前尚無正式 logo，暫以 `--font-sans` 600 字重的「ProjectLink」文字，搭配兩點相連的符號（見〈背景與裝飾〉）。
 
-Các mục tiếp theo đi lần lượt qua: typography, spacing và layout, nút và CTA, card, nền và trang trí, hình ảnh, trạng thái tương tác, và mobile.
+以下章節依序說明：字體、間距與版面、按鈕與 CTA、卡片、背景與裝飾、圖片、互動狀態，以及手機版。
 
-## Những điều không làm
+## 不做的事
 
-Gradient tím–xanh, glassmorphism, blob 3D, ảnh minh họa người kiểu stock, thẻ có viền trái màu, emoji trong giao diện, animation trang trí, nhiều hơn một nút chính trên một màn hình, chữ xám dưới 4.5:1.
+藍紫色漸層、毛玻璃效果、3D 色塊、圖庫風格的人物插圖、左側彩色邊條的卡片、介面中的 emoji、裝飾性動畫、同一畫面出現超過一個主要按鈕、對比低於 4.5:1 的灰色文字。

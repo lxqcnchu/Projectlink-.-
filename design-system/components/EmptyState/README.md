@@ -1,7 +1,7 @@
 # EmptyState
 
-Màn hình trống luôn chỉ ra đúng một bước tiếp theo. Đây là một trong ba nơi duy nhất được dùng motif "liên kết".
+空白畫面永遠只指出一個下一步。這是少數允許使用「連結」圖形的地方之一。
 
-- Cấu trúc: motif SVG 64px → `h3` → một câu giải thích (`ink-muted`) → một nút.
-- Motif: 2 chấm `brand` nối với nhau, cộng 1 chấm `line-strong` đứng riêng, nghĩa là "còn thiếu một người".
-- Câu chữ nói điều người dùng *có thể làm*, không nói điều hệ thống *không có*.
+- 結構：64px 圖形 SVG → `h3` → 一句說明（`ink-muted`）→ 一個按鈕。
+- 圖形：2 個 `brand` 圓點相連，加上 1 個單獨的 `line-strong` 圓點，意思是「還差一個人」。
+- 文字要說使用者*可以做什麼*，而不是系統*沒有什麼*。

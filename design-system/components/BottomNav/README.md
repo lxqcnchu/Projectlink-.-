@@ -1,7 +1,7 @@
 # BottomNav
 
-Thanh điều hướng chính trên mobile (dưới 768px) sau khi đăng nhập. Từ 768px trở lên, các mục này chuyển lên header.
+登入後在手機（768px 以下）使用的主要導覽列。768px 以上時，這些項目會移到頁首。
 
-- 4 mục cố định: 比賽 · 推薦 · 訊息 · 我的. Icon outline 24px kèm nhãn 11px. Mục đang chọn dùng màu `brand`, chữ 600, có `aria-current="page"`.
-- Số thông báo: badge `danger` trên icon 訊息, chỉ khi có lời mời hoặc đơn ứng tuyển chưa xử lý; hơn 9 thì hiện "9+".
-- Trên trang chi tiết, thanh này được thay bằng thanh CTA dính đáy (`pl-stickycta`), để chỉ có một thanh ở đáy màn hình.
+- 4 個固定項目：比賽 · 推薦 · 訊息 · 我的。24px outline 圖示加上 11px 文字。目前所在項目使用 `brand` 色、600 字重，並設定 `aria-current="page"`。
+- 通知數量：只有在有未處理的邀請或申請時，才在「訊息」圖示上顯示 `danger` 徽章；超過 9 則顯示「9+」。
+- 在詳情頁，這條導覽列會被底部固定的 CTA 列（`pl-stickycta`）取代，讓畫面底部只有一條固定列。

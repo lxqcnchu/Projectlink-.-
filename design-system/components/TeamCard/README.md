@@ -1,8 +1,8 @@
 # TeamCard
 
-Thẻ của một đội đang tuyển, hiển thị trong trang Gợi ý và trang chi tiết cuộc thi. Thẻ trả lời ba câu hỏi theo thứ tự: *Đội này làm gì? Họ cần ai? Mình có hợp không?*
+正在招募的隊伍卡片，出現在「推薦」頁與比賽詳情頁。卡片依序回答三個問題：*這支隊伍在做什麼？他們需要誰？我適合嗎？*
 
-- Góc trên phải: `MatchScore` (chỉ hiện khi đã đăng nhập).
-- Vai trò còn thiếu dùng `pl-tag-need`. Số giờ/tuần và mục tiêu đặt trong khối chìm `pl-sunken` để so sánh nhanh giữa các thẻ.
-- Footer: avatar thành viên (tối đa 4) bên trái, nút `pl-btn-secondary pl-btn-sm` 「查看隊伍」 bên phải. Thẻ có nút riêng nên bản thân thẻ không bấm được.
-- Badge 「歡迎新手」 chỉ hiện khi đội bật tùy chọn nhận người chưa có kinh nghiệm.
+- 右上角：`MatchScore`（只在登入後顯示）。
+- 缺少的角色使用 `pl-tag-need`。每週時數與目標放在凹陷區塊 `pl-sunken` 中，方便在不同卡片之間快速比較。
+- 頁尾：左側為成員頭像（最多 4 個），右側為 `pl-btn-secondary pl-btn-sm`「查看隊伍」。卡片有自己的按鈕，所以卡片本身不可點擊。
+- 只有隊伍開啟「接受沒有經驗的新手」時，才顯示「歡迎新手」徽章。

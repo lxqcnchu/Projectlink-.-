@@ -1,8 +1,8 @@
 # MatchScore
 
-% phù hợp giữa một người và một đội. Thứ khiến con số này đáng tin là các lý do đi kèm, không phải bản thân con số.
+一個人與一支隊伍的契合度。讓這個數字值得信任的，是旁邊附上的理由，而不是數字本身。
 
-- `.pl-match`: số (`metric`, tabular) + nhãn 「契合度」 + thanh 72px. Đặt góc trên phải của thẻ đội hoặc thẻ người.
-- **Luôn kèm lý do** ở trang chi tiết (`ul.pl-reasons`, tối đa 3 dòng), ví dụ "你會 Python，他們正缺 Python".
-- Không dùng vòng tròn tiến độ, không tô màu đỏ/xanh theo điểm. Điểm thấp thì không hiện trong gợi ý, thay vì hiện bằng màu cảnh báo.
-- Làm tròn đến số nguyên. Dưới 50% thì không hiển thị.
+- `.pl-match`：數字（`metric`、等寬數字）+ 標籤「契合度」+ 72px 進度條。放在隊伍卡片或個人卡片的右上角。
+- **詳情頁一定要附上理由**（`ul.pl-reasons`，最多 3 行），例如「你會 Python，他們正缺 Python」。
+- 不使用圓形進度環，也不依分數高低改成紅色或綠色。分數低的組合直接不出現在推薦中，而不是用警示色顯示。
+- 四捨五入到整數，低於 50% 不顯示。

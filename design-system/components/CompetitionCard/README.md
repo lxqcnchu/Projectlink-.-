@@ -1,8 +1,8 @@
 # CompetitionCard
 
-Thẻ của một cuộc thi trong danh sách. Cả thẻ là một link dẫn đến trang chi tiết.
+列表中一場比賽的卡片。整張卡片是一個連結，通往比賽詳情頁。
 
-- Thứ tự đọc: ban tổ chức → tên cuộc thi → hạn nộp và loại → số đội đang tuyển.
-- Hạn nộp còn ≤7 ngày: thêm `pl-badge-accent` 「剩 N 天」 ở góc trên. Đã hết hạn: thẻ chuyển xuống cuối danh sách và gắn badge 「已截止」.
-- Không có ảnh bìa. Poster của cuộc thi thường nhiều chữ và mỗi cái một kiểu, sẽ phá nhịp của lưới.
-- Người dùng tự cung cấp: chữ đầu hoặc logo ban tổ chức, ngày tháng đã định dạng `M/D`.
+- 閱讀順序：主辦單位 → 比賽名稱 → 截止日與類別 → 正在招募的隊伍數。
+- 截止日剩 ≤7 天：在右上角加上 `pl-badge-accent`「剩 N 天」。已截止：卡片移到列表最後，並加上「已截止」徽章。
+- 不放封面圖。比賽海報通常字多、風格各異，會打亂格線的節奏。
+- 使用者需自行提供：主辦單位的第一個字或標誌、以 `M/D` 格式顯示的日期。

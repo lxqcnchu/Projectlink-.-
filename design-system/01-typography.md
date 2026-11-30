@@ -1,34 +1,34 @@
-# Typography
+# 字體
 
-Chữ là công cụ chính để phân cấp. Màu và khung chỉ hỗ trợ. Hệ thống dùng hai họ chữ với vai trò tách bạch.
+文字是建立層級的主要工具，顏色與框線只是輔助。本系統使用兩種字體家族，各自負責明確的角色。
 
-| Họ chữ | Token | Dùng cho | Lý do |
+| 字體 | Token | 用途 | 原因 |
 |---|---|---|---|
-| Inter + Noto Sans TC | `--font-sans` | Toàn bộ giao diện ứng dụng | Inter có chữ số rõ, hỗ trợ tabular numbers cho %, ngày, giờ. Noto Sans TC lo phần chữ Hán, cùng độ đậm và độ cao chữ. |
-| Noto Serif TC | `--font-display` | `display-xl`, `display` trên trang công khai | Một nét serif cho tiêu đề lớn tạo giọng "biên tập", tách ProjectLink khỏi các template SaaS sans-serif. Không dùng trong ứng dụng sau đăng nhập. |
+| Inter + Noto Sans TC | `--font-sans` | 整個應用程式介面 | Inter 的數字清楚，支援等寬數字（tabular numbers），適合百分比、日期與時數；Noto Sans TC 負責中文，字重與字高一致。 |
+| Noto Serif TC | `--font-display` | 公開頁面的 `display-xl`、`display` | 大標題使用襯線字，帶出「編輯感」的語氣，讓 ProjectLink 與一般 SaaS 無襯線模板區隔。登入後的應用程式內不使用。 |
 
-## Thang chữ
+## 字級表
 
-| Style | Desktop | Mobile | Dùng cho |
+| 樣式 | 桌機 | 手機 | 用途 |
 |---|---|---|---|
-| `display-xl` | 48/56 · 600 | 34/42 | Tiêu đề hero, chỉ 1 lần trên trang chủ |
-| `display` | 36/44 · 600 | 28/36 | Tiêu đề section trang công khai |
-| `h1` | 28/36 · 600 | 24/32 | Tiêu đề trang ứng dụng |
-| `h2` | 22/30 · 600 | 20/28 | Tiêu đề khối |
-| `h3` | 17/26 · 600 | 17/26 | Tiêu đề thẻ |
-| `body-lg` | 17/28 · 400 | 16/26 | Đoạn mở đầu |
-| `body` | 15/24 · 400 | 15/24 | Nội dung mặc định |
-| `body-strong` | 15/24 · 600 | 15/24 | Nhãn nút, nhấn mạnh |
-| `small` | 13/20 · 400 | 13/20 | Metadata, helper |
-| `label` | 12/16 · 600 | 12/16 | Nhãn nhóm, badge |
-| `metric` | 24/28 · 600 | 22/26 | Con số % phù hợp |
+| `display-xl` | 48/56 · 600 | 34/42 | 首頁主標題，整頁只出現 1 次 |
+| `display` | 36/44 · 600 | 28/36 | 公開頁面的區塊標題 |
+| `h1` | 28/36 · 600 | 24/32 | 應用程式頁面標題 |
+| `h2` | 22/30 · 600 | 20/28 | 區塊標題 |
+| `h3` | 17/26 · 600 | 17/26 | 卡片標題 |
+| `body-lg` | 17/28 · 400 | 16/26 | 開頭引言段落 |
+| `body` | 15/24 · 400 | 15/24 | 預設內文 |
+| `body-strong` | 15/24 · 600 | 15/24 | 按鈕文字、強調 |
+| `small` | 13/20 · 400 | 13/20 | 補充資訊、說明文字 |
+| `label` | 12/16 · 600 | 12/16 | 群組標籤、徽章 |
+| `metric` | 24/28 · 600 | 22/26 | 契合度百分比 |
 
-## Quy tắc
+## 規則
 
-- **Chỉ hai độ đậm: 400 và 600.** Phân cấp đến từ kích thước và màu (`ink` so với `ink-muted`), không từ 700/800.
-- **Line-height 1.6 cho đoạn văn** vì chữ Hán cần nhiều khoảng thở hơn chữ Latin. Tiêu đề có line-height chặt hơn (1.15–1.3).
-- **Mỗi khối tối đa ba cấp chữ**: tiêu đề, nội dung, metadata. Nếu cần cấp thứ tư thì nên tách khối.
-- **Độ rộng dòng tối đa `measure` (640px)** cho đoạn văn và form.
-- **Con số luôn dùng `tabular-nums`**: %, ngày, giờ/tuần, số đội. Nhờ vậy các thẻ xếp chồng nhau thẳng cột.
-- **Không viết hoa toàn bộ và không dùng chữ nghiêng** cho tiếng Trung. Nhấn mạnh bằng 600.
-- **Chữ phụ dùng `ink-muted`, không dùng `ink-subtle`.** `ink-subtle` chỉ dành cho placeholder và trạng thái disabled.
+- **只用兩種字重：400 與 600。** 層級來自字級與顏色（`ink` 對比 `ink-muted`），不使用 700/800。
+- **段落行高 1.6**，因為中文需要比拉丁字母更多的呼吸空間。標題行高較緊（1.15–1.3）。
+- **每個區塊最多三個文字層級**：標題、內文、補充資訊。需要第四層時，就該拆成兩個區塊。
+- **段落與表單的最大寬度為 `measure`（640px）。**
+- **數字一律使用 `tabular-nums`**：百分比、日期、每週時數、隊伍數。這樣上下排列的卡片數字會對齊。
+- **中文不使用全部大寫或斜體。** 強調一律用 600 字重。
+- **次要文字使用 `ink-muted`，不使用 `ink-subtle`。** `ink-subtle` 只用於 placeholder 與停用狀態。

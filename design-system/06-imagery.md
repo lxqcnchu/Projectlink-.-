@@ -1,24 +1,24 @@
-# Hình ảnh và cách bố trí
+# 圖片與編排
 
-Trong MVP, hình ảnh là **bằng chứng**, không phải trang trí. Sản phẩm vẫn đủ đẹp khi không có ảnh nào.
+在 MVP 中，圖片是**佐證**，不是裝飾。即使完全沒有圖片，產品也要夠好看。
 
-## Loại hình được phép
+## 允許的圖片類型
 
-| Loại | Quy cách | Ghi chú |
+| 類型 | 規格 | 備註 |
 |---|---|---|
-| Avatar người dùng | Tròn, 32 / 40 / 64px | Mặc định là chữ cái đầu (1 chữ Hán hoặc 2 chữ Latin) trên `brand-soft`, chữ `brand-text`. Ảnh thật là tùy chọn. |
-| Avatar chồng (thành viên đội) | 28px, chồng −8px, viền 2px `surface` | Tối đa 4 avatar, sau đó hiện "+N" |
-| Logo ban tổ chức | Vuông 40px, `radius-sm`, nền `surface`, viền `line` | Không có logo thì hiện chữ đầu tên ban tổ chức |
-| Ảnh chụp màn hình sản phẩm | Trong khung `radius-lg`, viền `line` | Dùng cho trang "Cách hoạt động", tỉ lệ 4:3 hoặc 9:16 (mobile) |
-| Ảnh thật trong khuôn viên trường | 3:2, chỉ trên trang chủ, tối đa 1 ảnh | Sinh viên đang làm việc cùng nhau, ánh sáng tự nhiên, không tạo dáng. Chưa có ảnh thật thì bỏ hẳn, không dùng ảnh stock. |
+| 使用者頭像 | 圓形，32 / 40 / 64px | 預設為姓名的第一個字（1 個中文字或 2 個英文字母），`brand-soft` 底、`brand-text` 文字。真實照片為選填。 |
+| 疊放頭像（隊伍成員） | 28px，重疊 −8px，2px `surface` 外框 | 最多 4 個，之後顯示「+N」 |
+| 主辦單位標誌 | 方形 40px、`radius-sm`、`surface` 底、`line` 邊框 | 沒有標誌時顯示主辦單位名稱的第一個字 |
+| 產品截圖 | 放在 `radius-lg`、`line` 邊框的框內 | 用於「使用方式」頁，比例 4:3 或 9:16（手機） |
+| 校園實景照片 | 3:2，只用於首頁，最多 1 張 | 學生一起工作的畫面，自然光、不擺拍。還沒有真實照片就完全不放，不使用圖庫照片。 |
 
-## Icon
+## 圖示
 
-- Bộ icon nét (outline) 1.75px, lưới 24px, đầu bo tròn, ví dụ Lucide hoặc Tabler. Chỉ dùng một bộ.
-- Icon chỉ đi kèm chữ (trừ thanh điều hướng dưới và nút đóng). Màu giống màu chữ đi cùng.
-- Kích thước 16px trong dòng chữ `small`/`body`, 20px trong nút, 24px trong điều hướng.
+- 線條（outline）圖示 1.75px、24px 格線、圓角端點，例如 Lucide 或 Tabler，只使用一套。
+- 圖示只搭配文字出現（底部導覽與關閉按鈕除外），顏色與搭配的文字相同。
+- 尺寸：在 `small`／`body` 文字中為 16px，按鈕中為 20px，導覽列中為 24px。
 
-## Bố trí
+## 編排
 
-- Ảnh không bao giờ nằm sau chữ. Ảnh và chữ đặt cạnh nhau (desktop) hoặc xếp chồng (mobile).
-- Mọi ảnh có `alt` mô tả. Ảnh trang trí thuần túy thì không được dùng.
+- 圖片永遠不放在文字後面。圖片與文字並排（桌機）或上下排列（手機）。
+- 每張圖片都要有描述性的 `alt`。純裝飾用的圖片不使用。

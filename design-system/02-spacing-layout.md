@@ -1,34 +1,34 @@
-# Spacing và layout
+# 間距與版面
 
-Mọi khoảng cách là bội số của 4px. Khoảng cách thể hiện quan hệ: phần tử càng liên quan thì càng gần nhau. Đây là cách nhóm thông tin thay cho việc vẽ thêm khung.
+所有間距都是 4px 的倍數。間距代表關係：越相關的元素靠得越近。這是用來分組資訊的方式，取代多畫一層框線。
 
-## Thang khoảng cách
+## 間距級距
 
-| Token | Giá trị | Quan hệ |
+| Token | 數值 | 關係 |
 |---|---|---|
-| `space-1` | 4 | Icon ↔ chữ của nó |
-| `space-2` | 8 | Các tag cạnh nhau; nhãn ↔ ô nhập |
-| `space-3` | 12 | Các dòng trong cùng một thẻ |
-| `space-4` | 16 | Padding thẻ (mobile), gap lưới, lề trang mobile |
-| `space-5` | 24 | Padding thẻ (desktop), gutter |
-| `space-6` | 32 | Tiêu đề khối ↔ nội dung khối |
-| `space-7` | 48 | Khối ↔ khối trong ứng dụng |
-| `space-8` | 64 | Section ↔ section (tablet) |
-| `space-9` | 96 | Section ↔ section trang công khai (desktop) |
+| `space-1` | 4 | 圖示 ↔ 文字 |
+| `space-2` | 8 | 相鄰的標籤；標籤 ↔ 輸入框 |
+| `space-3` | 12 | 同一張卡片內的各行 |
+| `space-4` | 16 | 卡片內距（手機）、格線間距、手機頁面邊界 |
+| `space-5` | 24 | 卡片內距（桌機）、欄間距 |
+| `space-6` | 32 | 區塊標題 ↔ 區塊內容 |
+| `space-7` | 48 | 應用程式中區塊 ↔ 區塊 |
+| `space-8` | 64 | 區段 ↔ 區段（平板） |
+| `space-9` | 96 | 公開頁面區段 ↔ 區段（桌機） |
 
-Quy tắc nhanh: khoảng cách **bên trong** một nhóm luôn nhỏ hơn khoảng cách **giữa** các nhóm ít nhất một bậc.
+快速規則：群組**內部**的間距，永遠至少比群組**之間**的間距小一級。
 
-## Lưới
+## 格線
 
-| Màn hình | Cột | Gutter | Lề | Container |
+| 螢幕寬度 | 欄數 | 欄間距 | 邊界 | 容器 |
 |---|---|---|---|---|
 | < 768 | 4 | 16 | 16 | 100% |
 | 768–1023 | 8 | 24 | 32 | 100% |
 | ≥ 1024 | 12 | 24 | auto | `container` 1120 |
 
-## Bố cục trang
+## 頁面版型
 
-- **Trang công khai** (trang chủ, Cách hoạt động): một cột nội dung, xen kẽ khối chữ rộng `measure` với khối lưới thẻ. Hero căn trái, không căn giữa. Chữ căn trái dễ đọc hơn và tránh cảm giác template.
-- **Danh sách** (Cuộc thi, Gợi ý): bộ lọc nằm trên cùng thành một hàng chip cuộn ngang, không dùng sidebar. Lưới thẻ 1 / 2 / 3 cột theo breakpoint.
-- **Trang chi tiết** (cuộc thi, đội): desktop chia 8 + 4 cột. Bên trái là nội dung; bên phải là cột hành động dính (sticky) chứa CTA chính và các thông số then chốt. Mobile gộp lại thành 1 cột, CTA chuyển xuống thanh dính đáy.
-- **Form** (onboarding, đăng tin): 1 cột, rộng tối đa `measure`, mỗi bước một màn hình.
+- **公開頁面**（首頁、使用方式）：單欄內容，`measure` 寬度的文字區塊與卡片格線交錯排列。主視覺靠左，不置中；靠左對齊比較好讀，也避免模板感。
+- **列表頁**（比賽、推薦）：篩選器放在最上方，做成一排可左右滑動的標籤，不使用側邊欄。卡片格線依斷點為 1 / 2 / 3 欄。
+- **詳情頁**（比賽、隊伍）：桌機為 8 + 4 欄。左側是內容；右側是固定（sticky）的行動欄，放主要 CTA 與關鍵資訊。手機合併為單欄，CTA 移到底部固定列。
+- **表單**（建立檔案、發布招募）：單欄，最大寬度 `measure`，每個步驟一個畫面。
