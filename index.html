@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectLink 校園組隊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for students: calm, trustworthy, precise
+   IDEA a campus notice board turned into a filing system of real people and real deadlines
+   PICTURE the live product itself: team cards with match scores, joined by the two-dot link motif
+   COLOUR warm paper canvas, white cards, ProjectLink green for action, marigold only for attention
+   TYPE Noto Serif TC for public headlines; Inter + Noto Sans TC for the app
+   LAYOUT desktop header + 1120 column; phone: one column, bottom nav, sticky CTA */
+:root{color-scheme:light dark;
+--canvas:light-dark(#f6f5f1,#121413);--surface:light-dark(#ffffff,#1b1e1d);--sunken:light-dark(#efeee8,#0e100f);
+--line:light-dark(#e3e1d9,#2b2f2d);--line-s:light-dark(#8d8a80,#6c706a);--ink:light-dark(#17191a,#ecebe5);
+--muted:light-dark(#5b5e5a,#a3a69f);--subtle:light-dark(#80837e,#7c807a);--brand:light-dark(#0e6b5c,#5cc6ad);
+--brand-h:light-dark(#0a5649,#7dd5c0);--brand-soft:light-dark(#e2f0ec,#1d4038);--brand-t:light-dark(#0a5649,#7dd5c0);
+--on-brand:light-dark(#ffffff,#0b1a17);--accent:light-dark(#d99a1e,#f0c46c);--acc-soft:light-dark(#fbefd6,#382a10);
+--acc-t:light-dark(#7d5204,#f0c46c);--danger:light-dark(#b42318,#f97066);--danger-soft:light-dark(#fdecea,#3a1714);
+--raise:0 1px 2px rgba(23,25,26,.06),0 4px 12px rgba(23,25,26,.06);--overlay:0 8px 32px rgba(23,25,26,.16);
+--sans:Inter,"Noto Sans TC",system-ui,sans-serif;--serif:"Noto Serif TC","Songti TC",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand)}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+.hd{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--canvas) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:none}
+.hd .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
+.logo svg{width:28px;height:16px}
+.nav{display:flex;gap:4px;flex:1}
+.nav button{background:none;border:0;padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer;font-weight:600;position:relative}
+.nav button:hover{color:var(--ink);background:var(--sunken)}
+.nav button.on{color:var(--brand)}
+.hd-r{display:flex;gap:8px;align-items:center;margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s ease-out,border-color .12s ease-out}
+.btn:focus-visible,.tag:focus-visible,.card:focus-visible,.nav button:focus-visible,.bn button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pri{background:var(--brand);color:var(--on-brand)}.pri:hover{background:var(--brand-h)}.pri:active{transform:translateY(1px)}
+.sec{background:var(--surface);color:var(--ink);border-color:var(--line-s)}.sec:hover{background:var(--sunken)}
+.gho{background:none;color:var(--brand);padding:0 8px}.gho:hover{text-decoration:underline;text-underline-offset:3px}
+.dan{background:var(--surface);color:var(--danger);border-color:var(--danger)}
+.sm{height:32px;padding:0 14px;font-size:13px}.lg{height:48px;padding:0 24px}.blk{width:100%}
+.btn[disabled]{background:var(--line);color:var(--subtle);border-color:transparent;cursor:not-allowed;transform:none}
+.av{width:32px;height:32px;border-radius:50%;background:var(--brand-soft);color:var(--brand-t);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none;border:2px solid var(--surface)}
+.av.lgav{width:64px;height:64px;font-size:24px}
+.avs{display:flex}.avs .av{width:28px;height:28px;font-size:12px;margin-left:-8px}.avs .av:first-child{margin-left:0}
+main{min-height:70vh;padding-bottom:96px}
+.page{padding-top:32px}
+.back{background:none;border:0;color:var(--muted);cursor:pointer;padding:0;margin-bottom:16px;display:inline-flex;gap:4px;align-items:center;font-weight:600}
+.back:hover{color:var(--ink)}
+.kick{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.h1{font-size:28px;line-height:36px;font-weight:600}
+.h2{font-size:22px;line-height:30px;font-weight:600}
+.h3{font-size:17px;line-height:26px;font-weight:600}
+.mut{color:var(--muted)}.small{font-size:13px;line-height:20px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:left;color:inherit;transition:border-color .12s ease-out,box-shadow .12s ease-out}
+button.card{cursor:pointer;width:100%;font:inherit}
+button.card:hover{border-color:var(--line-s);box-shadow:var(--raise)}
+.ctop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ctitle{font-size:17px;line-height:26px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:20px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cfoot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.org{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-weight:600;color:var(--muted);flex:none;background:var(--surface)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;line-height:20px;padding:5px 12px;border-radius:999px;background:var(--sunken);border:1px solid transparent;cursor:pointer}
+.tag:hover{border-color:var(--line-s)}
+.tag.on{background:var(--brand-soft);color:var(--brand-t);border-color:var(--brand)}
+.need{background:var(--surface);border-color:var(--line-s);cursor:default}
+.need::before{content:"缺 ";color:var(--muted)}
+.bd{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;padding:4px 8px;border-radius:6px;background:var(--sunken);color:var(--muted);white-space:nowrap}
+.bd.b{background:var(--brand-soft);color:var(--brand-t)}.bd.a{background:var(--acc-soft);color:var(--acc-t)}.bd.d{background:var(--danger-soft);color:var(--danger)}
+.bd.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.match{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.mn{font-size:24px;line-height:28px;font-weight:600;color:var(--brand-t);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ml{font-size:12px;color:var(--muted)}
+.reasons{background:var(--brand-soft);color:var(--brand-t);border-radius:10px;padding:12px 14px;margin:0;list-style:none;font-size:13px;line-height:20px;display:grid;gap:4px}
+.reasons li::before{content:"✓ ";font-weight:600}
+.sunk{background:var(--sunken);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px 12px;font-size:13px;line-height:20px;margin:0}
+.sunk dt{color:var(--muted)}.sunk dd{margin:0;font-weight:600}
+.sect{margin-top:40px}
+.sect-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips .tag{flex:none}
+.split{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.split{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.aside{position:sticky;top:84px;align-self:start}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.field{display:grid;gap:8px;margin-bottom:20px}
+.field label,.flabel{font-size:13px;line-height:20px;font-weight:600}
+.inp{height:44px;padding:0 12px;border:1px solid var(--line-s);border-radius:10px;background:var(--surface);font-size:16px;width:100%}
+textarea.inp{height:auto;padding:10px 12px;min-height:96px;resize:vertical;line-height:1.6}
+.inp:hover{border-color:var(--muted)}
+.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.inp.err{border-color:var(--danger)}
+.help{font-size:13px;line-height:20px;color:var(--muted)}.help.err{color:var(--danger)}
+.form{max-width:640px}
+.prog{display:flex;gap:6px;margin:8px 0 24px}.prog i{height:4px;flex:1;border-radius:2px;background:var(--line)}.prog i.on{background:var(--brand)}
+.opt{display:grid;gap:8px}
+.optb{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 14px;border:1px solid var(--line-s);border-radius:10px;background:var(--surface);cursor:pointer;width:100%}
+.optb.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-t)}
+.optb b{font-weight:600}
+.empty{max-width:380px;margin:0 auto;padding:48px 16px;text-align:center;display:grid;justify-items:center;gap:12px}
+.motif line{stroke:var(--line-s);stroke-width:1.5}.motif circle{fill:var(--brand)}.motif circle.q{fill:var(--line-s)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font-weight:600;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--brand)}
+.row{display:flex;align-items:center;gap:12px}
+.li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.chat{display:flex;flex-direction:column;gap:8px;padding:16px 0;min-height:240px}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);line-height:1.5}
+.msg.me{align-self:flex-end;background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.msg.sys{align-self:center;background:var(--sunken);border:0;font-size:13px;color:var(--muted);text-align:center}
+.compose{display:flex;gap:8px;position:sticky;bottom:0;background:var(--canvas);padding:8px 0}
+.stars{display:flex;gap:4px}
+.stars button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-s);background:var(--surface);cursor:pointer;font-size:18px;color:var(--subtle)}
+.stars button.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-t)}
+/* landing */
+.hero{display:grid;gap:40px;padding:48px 0 56px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:72px 0 80px}}
+.dsp{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,48px);line-height:1.17;letter-spacing:-.01em;text-wrap:balance}
+.dsp2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,36px);line-height:1.22;text-wrap:balance}
+.lead{font-size:17px;line-height:28px;color:var(--muted);margin:16px 0 28px;max-width:34em}
+.hero-pic{position:relative;padding:8px 0 8px 24px}
+.hero-pic .card{box-shadow:var(--overlay);border-color:var(--line)}
+.hero-pic .c2{margin:14px 0 0 48px;position:relative}
+.netw{position:absolute;left:-8px;top:-28px;width:150px;height:110px}
+.band{background:var(--sunken)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;padding:40px 0}
+.stat b{display:block;font-size:clamp(32px,4vw,40px);line-height:1.1;font-weight:600;color:var(--brand-t);font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.step{display:grid;gap:8px;padding:24px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand-t);display:grid;place-items:center;font-weight:600;font-size:13px}
+.lsec{padding:64px 0}
+.cta-end{background:var(--brand);color:var(--on-brand);border-radius:16px;padding:40px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.cta-end .btn{background:var(--on-brand);color:var(--brand)}
+.ft{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--muted)}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.ft button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0;font-size:13px}.ft button:hover{color:var(--ink)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:13px}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--brand)}
+.bar span:last-child{text-align:right}
+/* bottom nav + sheets */
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:repeat(4,1fr);height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line)}
+.bn button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--muted);cursor:pointer;position:relative}
+.bn button.on{color:var(--brand);font-weight:600}
+.bn svg,.ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.dotn{position:absolute;top:4px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--danger);color:var(--on-brand);font-size:10px;line-height:16px;font-weight:600;text-align:center}
+.nav .dotn{top:2px;left:auto;right:0}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:31;display:none;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+@media(max-width:767px){.nav{display:none}.bn.show{display:grid}.sticky.show{display:flex}.dsk{display:none!important}}
+@media(min-width:768px){.mob{display:none!important}}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(10,12,12,.45);display:none;align-items:flex-end;justify-content:center}
+.scrim.show{display:flex}
+@media(min-width:768px){.scrim{align-items:center}}
+.sheet{background:var(--surface);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--overlay);max-height:90vh;overflow:auto}
+@media(min-width:768px){.sheet{border-radius:16px}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:60;background:var(--ink);color:var(--canvas);padding:12px 16px;border-radius:10px;font-size:14px;display:none;gap:12px;align-items:center;max-width:calc(100% - 32px);box-shadow:var(--overlay)}
+.toast.show{display:flex}
+@media(min-width:768px){.toast{left:24px;transform:none;bottom:24px}}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--muted)}details[open] summary::after{content:"−"}
+details p{margin-top:8px;color:var(--muted)}
+.note{font-size:12px;color:var(--subtle)}
+.codebox{background:var(--acc-soft);color:var(--acc-t);border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:20px}
+/* phone composition: 44px targets, tighter rhythm, key facts first */
+.logo{min-height:44px}
+.hd-r .logo .av{width:36px;height:36px}
+.ctitle,.h1,.h2,.dsp,.msg,.codebox b,#app b{overflow-wrap:anywhere}
+body{overflow-wrap:break-word}
+@media(max-width:767px){
+.hd .wrap{height:56px;gap:12px}
+.hd-r .btn.gho{min-height:44px;padding:0 8px}
+.page{padding-top:16px}
+.h1{font-size:24px;line-height:32px}
+.h2{font-size:20px;line-height:28px}
+.card,.panel{padding:16px}
+.btn{height:auto;min-height:44px}
+.btn.lg{min-height:48px}
+.btn.sm{min-height:44px;font-size:14px;padding:0 16px}
+.btn.gho{padding:0 4px}
+button.tag{min-height:44px;padding:0 16px;font-size:14px}
+.back{min-height:44px;margin-bottom:4px}
+summary{min-height:44px;align-items:center}
+details{padding:6px 0}
+.stars button{width:48px;height:48px}
+.bn button{font-size:12px}
+.dotn{font-size:11px}
+.sect{margin-top:32px}
+.lsec{padding:40px 0}
+.hero{padding:28px 0 36px;gap:28px}
+.hero .row .btn.pri{width:100%}
+.hero-pic{padding:20px 0 0 12px}
+.hero-pic .c2{margin:12px 0 0 24px}
+.stats{grid-template-columns:1fr;gap:16px;padding:28px 0}
+.stat{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;align-items:center}
+.stat b{font-size:26px;white-space:nowrap}
+.sunk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.netw{display:none}
+.step{padding:16px}
+.cta-end{padding:24px}
+.cta-end .btn{width:100%}
+.mn.big{font-size:28px!important;line-height:32px!important}
+.sheet .acts{display:grid;grid-template-columns:1fr 1fr}
+.sheet .acts .btn{min-height:48px}
+.invacts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.invacts .gho{grid-column:1/-1;order:3}
+.uacts>.btn.pri,.uacts>.btn.sec,.uacts>.bd{width:100%}
+.card .org.cl{display:none}
+.lead{font-size:16px;line-height:26px;margin:12px 0 20px}
+.ft{padding-bottom:calc(40px + 58px)}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.compose .inp{height:48px}
+.chips{margin:0 -16px;padding:0 16px 4px}
+}
+.chk{min-height:44px}
+@media(max-width:767px){.back{min-width:44px;padding-right:8px}.hd-r .logo{min-width:44px;justify-content:center}.btn.gho{min-width:44px;justify-content:center}.dotn{font-size:12px}}
+@media(pointer:coarse){.btn{min-height:44px}.btn.sm{min-height:44px}.nav button{min-height:44px}button.tag{min-height:44px;padding:0 16px}.back{min-height:44px;min-width:44px}summary{min-height:44px;align-items:center}.stars button{width:48px;height:48px}.hd-r .logo{min-width:44px;justify-content:center}}
+@media(max-width:359px){.grid{gap:12px}.meta{gap:2px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <button class="logo" data-go="home" aria-label="ProjectLink 首頁"><svg viewBox="0 0 28 16" aria-hidden="true"><line x1="5" y1="11" x2="23" y2="5" stroke="currentColor" stroke-width="1.5" opacity=".5"/><circle cx="5" cy="11" r="4" fill="#0e6b5c"/><circle cx="23" cy="5" r="4" fill="#0e6b5c"/></svg>ProjectLink</button>
+  <nav class="nav" id="nav" aria-label="主要導覽"></nav>
+  <div class="hd-r" id="hdr"></div>
+</div></header>
+<main id="app"></main>
+<footer class="ft" id="ft"><div class="wrap">
+  <div><b style="color:var(--ink)">ProjectLink</b>　讓好點子找到對的人<br>中興大學創業管理課程專案 · 本頁為示範版本，比賽、隊伍與使用者皆為範例資料</div>
+  <div class="row" style="flex-wrap:wrap;gap:16px"><button data-go="how">使用方式</button><button data-go="help">幫助中心</button><button data-act="reset">重設示範資料</button><span>projectlinknchu@gmail.com</span><span>© 2026</span></div>
+</div></footer>
+<nav class="bn" id="bn" aria-label="主要導覽"></nav>
+<div class="sticky" id="sticky"></div>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const SK=["Python","前端開發","UI/UX","平面設計","影片剪輯","企劃書撰寫","簡報設計","財務分析","行銷企劃","市場調查","數據分析","硬體 / Arduino","機構設計","英文寫作"];
+const HRS={"2-4":[2,4],"4-6":[4,6],"6-10":[6,10],"10+":[10,14]};
+const HRL={"2-4":"每週 2–4 小時","4-6":"每週 4–6 小時","6-10":"每週 6–10 小時","10+":"每週 10 小時以上"};
+const GOAL={win:"認真拿獎",learn:"參賽學經驗"};
+const STYQ=[["討論方式","A","線上隨時討論","B","固定時間開會"],["分工方式","A","先分好再各自做","B","一起邊做邊調整"],["做事節奏","A","提早完成留時間修","B","截止前集中衝刺"]];
+const DEPTS=["企業管理學系","資訊管理學系","財務金融學系","行銷學系","應用經濟學系","資訊工程學系","電機工程學系","機械工程學系","土木工程學系","生命科學系","外國語文學系","中國文學系","景觀與遊憩學程","其他"];
+const CATS=["全部","創業","永續","程式","設計","行銷"];
+const DAY=864e5,T0=new Date();T0.setHours(0,0,0,0);
+const dl=d=>new Date(T0.getTime()+d*DAY);
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const COMPS=[
+{id:"c1",name:"2026 中部大專永續創新提案賽",org:"中部大專創業聯盟",cat:"永續",d:5,size:"3–5 人一隊",desc:"針對校園或在地的永續議題提出可執行方案，初賽繳交 10 頁企劃書，決賽 8 分鐘簡報。"},
+{id:"c2",name:"智慧農業黑客松",org:"智慧農業產學聯盟",cat:"程式",d:19,size:"3–4 人一隊",desc:"48 小時實作，主題為溫室、灌溉與病蟲害。需提交可展示的原型與 3 分鐘影片。"},
+{id:"c3",name:"校園品牌行銷企劃大賽",org:"青年行銷學會",cat:"行銷",d:26,size:"2–4 人一隊",desc:"為指定在地品牌撰寫整合行銷企劃，含預算規劃與社群素材提案。"},
+{id:"c4",name:"社會企業商業模式競賽",org:"社企發展協會",cat:"創業",d:40,size:"3–6 人一隊",desc:"以商業模式圖與財務預估說明社會影響力與獲利來源，決賽前有兩次業師輔導。"},
+{id:"c5",name:"校園服務 UI/UX 設計賽",org:"數位設計協會",cat:"設計",d:12,size:"2–3 人一隊",desc:"重新設計一項校園數位服務，繳交使用者研究摘要與可點擊原型。"},
+{id:"c6",name:"金融科技創意應用賽",org:"金融創新研究中心",cat:"程式",d:52,size:"3–5 人一隊",desc:"運用資料或 AI 解決學生理財問題，評分重視可行性與資料使用方式。"},
+{id:"c7",name:"短影音公益行銷挑戰",org:"公益傳播基金會",cat:"行銷",d:7,size:"2–3 人一隊",desc:"為合作公益團體製作 60 秒短影音並規劃一週投放策略。"}];
+const PEOPLE=[
+{id:"p1",name:"林冠廷",dept:"資訊工程學系",yr:"大二",sk:["前端開發","UI/UX"],h:"4-6",goal:"learn",sty:"ABA",rc:4.8,rp:4.6,rn:5,done:2,line:"kuanting.lin",bio:"做過系上活動報名網站，想參加第一次設計賽。"},
+{id:"p2",name:"黃詩涵",dept:"生命科學系",yr:"大三",sk:["數據分析","英文寫作"],h:"6-10",goal:"win",sty:"BAA",rc:4.9,rp:4.7,rn:7,done:3,line:"shihan_h",bio:"擅長整理文獻與資料，報告寫作很穩定。"},
+{id:"p3",name:"吳宗翰",dept:"電機工程學系",yr:"大三",sk:["硬體 / Arduino","Python"],h:"6-10",goal:"win",sty:"AAA",rc:4.6,rp:4.9,rn:6,done:4,line:"tsunghan.wu",bio:"參加過兩次黑客松，負責感測器與後端。"},
+{id:"p4",name:"蔡佩珊",dept:"行銷學系",yr:"大三",sk:["行銷企劃","影片剪輯","平面設計"],h:"4-6",goal:"win",sty:"BBA",rc:4.7,rp:4.8,rn:8,done:5,line:"peishan.ts",bio:"經營過系學會 IG，會剪短影音和做社群素材。"},
+{id:"p5",name:"鄭宇辰",dept:"土木工程學系",yr:"大二",sk:["簡報設計","機構設計"],h:"2-4",goal:"learn",sty:"ABB",rc:4.5,rp:4.3,rn:2,done:1,line:"yuchen.c",bio:"想多累積跨領域合作經驗。"},
+{id:"p6",name:"周子晴",dept:"外國語文學系",yr:"大一",sk:["英文寫作","影片剪輯"],h:"4-6",goal:"learn",sty:"BBB",rc:0,rp:0,rn:0,done:0,line:"zichingchou",bio:"第一次找隊伍參賽，時間彈性。"},
+{id:"p7",name:"王柏睿",dept:"企業管理學系",yr:"大三",sk:["企劃書撰寫","簡報設計"],h:"4-6",goal:"win",sty:"ABA",rc:4.8,rp:4.5,rn:6,done:4,line:"borui.wang",bio:"負責過三份創業競賽企劃書。"},
+{id:"p8",name:"劉以安",dept:"財務金融學系",yr:"大三",sk:["財務分析","市場調查"],h:"4-6",goal:"win",sty:"AAB",rc:4.9,rp:4.8,rn:4,done:3,line:"yian.liu",bio:"會做財務預估與市場規模估算。"},
+{id:"p9",name:"楊書瑜",dept:"資訊管理學系",yr:"大四",sk:["Python","數據分析"],h:"6-10",goal:"win",sty:"AAA",rc:4.7,rp:4.9,rn:9,done:6,line:"shuyu.yang",bio:"做過影像辨識專題，習慣用 GitHub 分工。"},
+{id:"p10",name:"謝昀蓁",dept:"景觀與遊憩學程",yr:"大二",sk:["平面設計","簡報設計"],h:"2-4",goal:"learn",sty:"BAB",rc:4.6,rp:4.4,rn:3,done:2,line:"yunjen.h",bio:"喜歡做視覺與排版。"}];
+const TEAMS0=[
+{id:"t1",c:"c1",name:"智慧校園回收站",idea:"在宿舍設置可辨識回收物的投放站，搭配點數回饋提高回收率。",m:["p7","p10"],max:5,need:["Python","UI/UX"],h:"4-6",goal:"win",sty:"ABA",nb:true},
+{id:"t2",c:"c1",name:"食農剩食媒合平台",idea:"把學餐與周邊攤商的當日剩食，媒合給需要的學生與社福單位。",m:["p2"],max:4,need:["財務分析","市場調查"],h:"2-4",goal:"learn",sty:"BAA",nb:true},
+{id:"t3",c:"c2",name:"溫室濕度預警系統",idea:"用低成本感測器回傳溫溼度，異常時推播給農友。",m:["p3"],max:4,need:["前端開發","數據分析"],h:"6-10",goal:"win",sty:"AAA",nb:false},
+{id:"t4",c:"c2",name:"病蟲害影像辨識",idea:"農友拍照上傳葉片，模型判斷常見病害並給處理建議。",m:["p9","p5"],max:4,need:["Python"],h:"6-10",goal:"win",sty:"AAA",nb:false},
+{id:"t5",c:"c3",name:"興大周邊夜市品牌重塑",idea:"為南門夜市規劃學生客群的品牌識別與社群活動。",m:["p4"],max:4,need:["影片剪輯","平面設計"],h:"4-6",goal:"learn",sty:"BBA",nb:true},
+{id:"t6",c:"c4",name:"二手教科書循環社企",idea:"學期末回收教科書，整理後平價轉售並捐出部分收益。",m:["p8","p7"],max:5,need:["財務分析","簡報設計"],h:"4-6",goal:"win",sty:"AAB",nb:false},
+{id:"t7",c:"c5",name:"圖書館座位預約改版",idea:"重新設計座位預約流程，減少佔位與重複預約。",m:["p1"],max:3,need:["前端開發","UI/UX"],h:"4-6",goal:"learn",sty:"ABA",nb:true},
+{id:"t8",c:"c6",name:"學生記帳 AI 小幫手",idea:"拍收據自動分類支出，月底給出存錢建議。",m:["p9"],max:4,need:["行銷企劃","企劃書撰寫"],h:"4-6",goal:"win",sty:"AAA",nb:true},
+{id:"t9",c:"c7",name:"流浪動物領養短片",idea:"與動保團體合作，拍攝三支領養故事短片。",m:["p6"],max:3,need:["影片剪輯"],h:"2-4",goal:"learn",sty:"BBB",nb:true},
+{id:"t10",c:"c3",name:"校園咖啡品牌聯名企劃",idea:"替校內咖啡店設計與社團聯名的季節限定活動。",m:["p10"],max:4,need:["簡報設計","市場調查"],h:"2-4",goal:"learn",sty:"BAB",nb:true}];
+const SEEK0={c1:["p8","p6"],c2:["p1","p2"],c3:["p5","p6"],c4:["p2"],c5:["p10"],c6:["p3","p8"],c7:["p4"]};
+const KEY="pl-mvp-v1";
+const fresh=()=>({user:null,teams:[],apps:{},invites:[],threads:[],seek:{},reviews:{},past:false,unread:0,block:[],code:null,pendingEmail:""});
+let S=fresh();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+let R={v:"home",id:null,tab:null},HIST=[],draft={},onb=1;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const comp=id=>COMPS.find(c=>c.id===id);
+const per=id=>id==="me"?(meP()||{id:"me",name:"你",dept:"",yr:"",sk:[],h:"4-6",goal:"win",sty:"---",line:""}):PEOPLE.find(p=>p.id===id);
+const allTeams=()=>TEAMS0.concat(S.teams);
+const team=id=>allTeams().find(t=>t.id===id);
+const meP=()=>S.user?{id:"me",name:S.user.name,dept:S.user.dept,yr:S.user.yr,sk:S.user.sk,h:S.user.h,goal:S.user.goal,sty:S.user.sty}:null;
+const ini=n=>/^[A-Za-z]/.test(n)?n.slice(0,2).toUpperCase():n[0];
+const av=(n,c="av")=>`<span class="${c}" aria-hidden="true">${esc(ini(n))}</span>`;
+const days=c=>c.d;
+const ddl=c=>{const n=days(c);return n<=7?`<span class="bd a dot num">剩 ${n} 天</span>`:`<span class="bd num">剩 ${n} 天</span>`};
+function score(t,u){
+  if(!u)return null;
+  const hit=t.need.filter(s=>u.sk.includes(s));
+  const sk=hit.length?0.7+0.3*hit.length/t.need.length:0;
+  const a=HRS[t.h],b=HRS[u.h];const ov=Math.max(0,Math.min(a[1],b[1])-Math.max(a[0],b[0]));const hr=t.h===u.h?1:ov>0?0.75:Math.abs(a[0]-b[0])<=2?0.5:0.2;
+  const g=t.goal===u.goal?1:0.4;
+  let st=0;for(let i=0;i<3;i++){if(u.sty[i]==="-"||t.sty[i]==="-")st+=0.5;else if(t.sty[i]===u.sty[i])st++}
+  const v=Math.round(100*(0.4*sk+0.25*hr+0.2*g+0.15*st/3));
+  const rs=[];
+  if(hit.length)rs.push(`你會 ${hit.join("、")}，對方正缺這項`);
+  if(hr>=0.75)rs.push(`投入時間相近：${HRL[t.h]}`);
+  if(g===1)rs.push(`目標一致：${GOAL[t.goal]}`);
+  if(st>=2&&!u.sty.includes("-"))rs.push(`合作習慣有 ${st} / 3 項相同`);
+  if(t.nb&&u.exp==="0")rs.push("這支隊伍歡迎第一次參賽的新手");
+  return {v,rs};
+}
+const go=(v,id=null,tab=null,push=true)=>{if(push)HIST.push(R);R={v,id,tab};render();window.scrollTo(0,0)};
+const back=()=>{const p=HIST.pop();if(p){R=p;render();window.scrollTo(0,0)}else go("home",null,null,false)};
+const need=(v,id,act,arg)=>{if(S.user&&S.user.done)return true;draft.ret={v,id,act,arg};go(S.user?"onb":"login");return false};
+const styTxt=(sty,i)=>sty[i]==="A"?STYQ[i][2]:sty[i]==="B"?STYQ[i][4]:"未填寫";
+const fitCount=u=>u&&u.sk.length?allTeams().filter(t=>t.lead!=="me"&&!t.m.includes("me")&&score(t,u).v>=50).length:0;
+let tt;
+function toast(msg,undo){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>`+(undo?`<button class="btn gho sm" style="color:var(--canvas)" id="undo">復原</button>`:"");t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),4000);if(undo)$("#undo").onclick=()=>{undo();t.classList.remove("show")}}
+function sheet(html){$("#sheet").innerHTML=html;$("#scrim").classList.add("show");const f=$("#sheet").querySelector("textarea,input,select,button");f&&f.focus()}
+const close=()=>$("#scrim").classList.remove("show");
+const ICO={c:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',f:'<circle cx="6" cy="16" r="3"/><circle cx="18" cy="8" r="3"/><path d="M8.5 14.3l7-4.6"/>',m:'<path d="M4 5h16v11H9l-5 4z"/>',u:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+const pendingCount=()=>S.invites.filter(i=>i.st==="new").length+S.unread;
+function chrome(){
+  const on=S.user&&S.user.done,pc=pendingCount();
+  const items=on?[["comps","比賽"],["foryou","推薦"],["inbox","訊息"],["me","我的"]]:[["comps","比賽"],["how","使用方式"],["help","幫助"]];
+  const cur={comp:"comps",team:"foryou",chat:"inbox",review:"me",user:"foryou",newteam:"comps"}[R.v]||R.v;
+  $("#nav").innerHTML=items.map(([v,l])=>`<button data-go="${v}" class="${cur===v?"on":""}" ${cur===v?'aria-current="page"':""}>${l}${v==="inbox"&&pc?`<span class="dotn">${pc>9?"9+":pc}</span>`:""}</button>`).join("");
+  const auth=["login","verify","onb"].includes(R.v);
+  $("#hdr").innerHTML=auth?"":on?`<button class="btn sec sm dsk" data-go="newteam">我要找隊友</button><button class="logo" data-go="me" aria-label="我的檔案">${av(S.user.name)}</button>`:`<button class="btn gho" data-go="login">登入</button><button class="btn pri sm dsk" data-go="login">免費註冊</button>`;
+  const ic={comps:"c",foryou:"f",inbox:"m",me:"u"};
+  const showBn=on&&!["team","comp","chat","review","onb","login","verify","newteam","user"].includes(R.v);
+  $("#bn").innerHTML=on?[["comps","比賽"],["foryou","推薦"],["inbox","訊息"],["me","我的"]].map(([v,l])=>`<button data-go="${v}" class="${cur===v?"on":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic[v]]}</svg>${l}${v==="inbox"&&pc?`<span class="dotn">${pc>9?"9+":pc}</span>`:""}</button>`).join(""):"";
+  $("#bn").classList.toggle("show",!!showBn);
+  $("#ft").style.display=auth?"none":["home","how","help","comps"].includes(R.v)||!on?"":"none";
+}
+function compCard(c){
+  const n=allTeams().filter(t=>t.c===c.id).length;
+  return `<button class="card" data-go="comp" data-id="${c.id}"><div class="ctop"><div class="org cl">${esc(c.org[0])}</div>${ddl(c)}</div><div class="kick">${esc(c.org)} · ${esc(c.cat)}</div><h3 class="ctitle">${esc(c.name)}</h3><div class="meta"><span>截止 ${md(dl(c.d))}</span><span>${esc(c.size)}</span></div><div class="cfoot"><span class="num">${n} 隊招募中</span><span aria-hidden="true">›</span></div></button>`;
+}
+function teamCard(t,showComp=true){
+  const sc=score(t,meP()),c=comp(t.c);
+  const st=S.apps[t.id];
+  return `<div class="card"><div class="ctop"><div style="display:grid;gap:2px">${showComp?`<div class="kick">${esc(c.name)}</div>`:""}<h3 class="ctitle">${esc(t.name)}</h3></div>${t.lead==="me"?`<span class="bd b">我的招募</span>`:sc?`<div class="match"><span class="mn">${sc.v}%</span><span class="ml">契合度</span></div>`:""}</div>
+  <p class="small mut" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(t.idea)}</p>
+  <div class="tags">${t.need.map(s=>`<span class="tag need">${esc(s)}</span>`).join("")}${t.nb?`<span class="bd a">歡迎新手</span>`:""}</div>
+  <dl class="sunk dsk"><div><dt>每週投入</dt><dd>${HRL[t.h].replace("每週 ","")}</dd></div><div><dt>目標</dt><dd>${GOAL[t.goal]}</dd></div></dl><div class="meta mob"><span>${HRL[t.h]}</span><span>${GOAL[t.goal]}</span></div>
+  <div class="cfoot"><div class="row" style="gap:8px"><div class="avs">${t.m.map(id=>av(per(id).name)).join("")}</div><span class="num">${t.m.length} / ${t.max} 人</span></div>${st?`<span class="bd b">${st==="ok"?"已加入":"已申請"}</span>`:""}<button class="btn sec sm" data-go="team" data-id="${t.id}">查看隊伍</button></div></div>`;
+}
+function personCard(p,inviteTeam){
+  const sc=inviteTeam?score(inviteTeam,p):null;
+  const inv=inviteTeam&&S.invites.find(i=>i.out&&i.p===p.id&&i.t===inviteTeam.id);
+  return `<div class="card"><div class="ctop"><div class="row">${av(p.name)}<div><div class="h3">${esc(p.name)}</div><div class="small mut">${esc(p.dept)} · ${esc(p.yr)}</div></div></div>${sc?`<div class="match"><span class="mn">${sc.v}%</span><span class="ml">與你的隊伍</span></div>`:""}</div>
+  <div class="tags">${p.sk.map(s=>`<span class="tag" style="cursor:default">${esc(s)}</span>`).join("")}</div>
+  <div class="meta"><span>${HRL[p.h]}</span><span>${GOAL[p.goal]}</span><span>${p.rn?`合作評價 ${p.rc.toFixed(1)}`:"尚無評價 · 新手"}</span></div>
+  <div class="cfoot"><button class="btn gho sm" data-go="user" data-id="${p.id}">查看檔案</button>${inviteTeam?(inv?`<span class="bd b">${inv.st==="ok"?"已加入":"已邀請"}</span>`:`<button class="btn sec sm" data-act="invite" data-p="${p.id}" data-t="${inviteTeam.id}">邀請加入</button>`):""}</div></div>`;
+}
+const motif=`<svg class="motif" width="72" height="44" viewBox="0 0 64 40" aria-hidden="true"><line x1="10" y1="28" x2="34" y2="12"/><line x1="34" y1="12" x2="54" y2="26" stroke-dasharray="3 3"/><circle cx="10" cy="28" r="6"/><circle cx="34" cy="12" r="6"/><circle class="q" cx="54" cy="26" r="6"/></svg>`;
+const empty=(h,p,btn)=>`<div class="empty">${motif}<h3 class="h3">${h}</h3><p class="mut">${p}</p>${btn||""}</div>`;
+const backB=()=>`<button class="back" data-act="back">‹ 返回</button>`;
+const V={};
+V.home=()=>{
+  const ex1=TEAMS0[0],ex2=TEAMS0[2];
+  return `<div class="wrap"><section class="hero"><div><h1 class="dsp">找隊友，<br>不再只靠認識的人</h1><p class="lead">回答 3 個問題，馬上看到缺你這種專長、時間也對得上的隊伍。只限已驗證的大學生。</p><div class="row" style="flex-wrap:wrap">${S.user&&S.user.done?`<button class="btn pri lg" data-go="foryou">看推薦給我的隊伍</button>`:`<button class="btn pri lg" data-go="login">免費開始找隊友</button>`}<button class="btn gho" data-go="comps">先看看正在招募的比賽 ›</button></div><p class="small mut" style="margin-top:12px">免費 · 不需要密碼 · 約 2 分鐘</p></div>
+  <div class="hero-pic" aria-label="ProjectLink 推薦隊伍的畫面示意"><svg class="netw motif" viewBox="0 0 150 110" aria-hidden="true"><line x1="20" y1="80" x2="60" y2="40"/><line x1="60" y1="40" x2="110" y2="56"/><line x1="60" y1="40" x2="78" y2="12"/><line x1="110" y1="56" x2="136" y2="30" stroke-dasharray="3 3"/><circle cx="20" cy="80" r="6"/><circle cx="60" cy="40" r="7"/><circle cx="110" cy="56" r="6"/><circle cx="78" cy="12" r="5"/><circle class="q" cx="136" cy="30" r="6"/></svg>
+  <div class="card" style="max-width:400px;position:relative"><div class="ctop"><div><div class="kick">永續創新提案賽</div><h3 class="ctitle">${ex1.name}</h3></div><div class="match"><span class="mn">86%</span><span class="ml">契合度</span></div></div><ul class="reasons"><li>你會 Python，對方正缺這項</li><li>投入時間相近：每週 4–6 小時</li><li>目標一致：認真拿獎</li></ul><div class="tags"><span class="tag need">Python</span><span class="tag need">UI/UX</span><span class="bd a">歡迎新手</span></div></div>
+  <div class="card c2" style="max-width:360px"><div class="ctop"><div><div class="kick">智慧農業黑客松</div><h3 class="ctitle">${ex2.name}</h3></div><div class="match"><span class="mn">74%</span><span class="ml">契合度</span></div></div><div class="cfoot"><div class="row" style="gap:8px"><div class="avs">${av("吳宗翰")}</div><span>1 / 4 人</span></div><span class="bd b">已驗證學生</span></div></div></div></section></div>
+  <section class="band"><div class="wrap"><div class="stats"><div class="stat"><b>86.5%</b><span class="mut">曾經需要自己找合作夥伴</span></div><div class="stat"><b>48.9%</b><span class="mut">因找不到隊友而修改原本方向</span></div><div class="stat"><b>42.2%</b><span class="mut">因找不到隊友而放棄參賽機會</span></div></div><p class="note" style="padding-bottom:24px">資料來源：本團隊問卷調查，52 份有效回覆</p></div></section>
+  <section class="lsec"><div class="wrap"><div class="sect-h"><h2 class="dsp2">三步驟找到隊伍</h2><button class="btn gho" data-go="how">了解契合度怎麼算 ›</button></div><div class="steps">
+  <div class="step"><span class="n">1</span><h3 class="h3">建立檔案</h3><p class="mut">回答專長、每週時間與參賽目標 3 個問題。沒有參賽經驗也可以。</p></div>
+  <div class="step"><span class="n">2</span><h3 class="h3">選一個比賽</h3><p class="mut">每個比賽都有自己的頁面，看得到哪些隊伍缺人、缺什麼角色。</p></div>
+  <div class="step"><span class="n">3</span><h3 class="h3">雙方同意才成隊</h3><p class="mut">申請或邀請，對方接受後才開啟對話與 Line，比賽結束後互相評價。</p></div></div></div></section>
+  <section class="lsec" style="padding-top:0"><div class="wrap"><div class="sect-h"><h2 class="dsp2">正在招募的比賽</h2><button class="btn gho" data-go="comps">查看全部 ›</button></div><div class="grid">${COMPS.slice().sort((a,b)=>a.d-b.d).slice(0,3).map(compCard).join("")}</div></div></section>
+  <section class="band"><div class="wrap lsec"><h2 class="dsp2" style="margin-bottom:24px">為什麼可以信任這裡的隊友</h2><div class="steps">
+  <div class="step"><h3 class="h3">只有真的學生</h3><p class="mut">必須以 .edu.tw 學校信箱驗證才能申請、邀請與傳訊息。</p></div>
+  <div class="step"><h3 class="h3">推薦有理由</h3><p class="mut">每個契合度都列出原因：缺的技能、相近的時間、一致的目標。</p></div>
+  <div class="step"><h3 class="h3">合作留下紀錄</h3><p class="mut">比賽結束後隊友互評「合作態度」與「專業能力」，評價跟著檔案走。</p></div></div></div></section>
+  <section class="lsec"><div class="wrap"><div class="cta-end"><div><h2 class="dsp2">下一個比賽，找對的人一起做完</h2><p style="opacity:.85;margin-top:8px">免費 · 不需要密碼 · 約 2 分鐘</p></div><button class="btn lg" data-go="${S.user&&S.user.done?"foryou":"login"}">${S.user&&S.user.done?"看推薦給我的隊伍":"免費開始找隊友"}</button></div></div></section>`;
+};
+V.how=()=>`<div class="wrap page form" style="max-width:760px"><h1 class="dsp2">ProjectLink 怎麼運作</h1><p class="lead">兩分鐘看懂：怎麼找隊伍、契合度怎麼算、評價怎麼運作，以及如何保護自己。</p>
+<div class="sect"><h2 class="h2" style="margin-bottom:12px">1. 找隊伍的兩種方式</h2><div class="steps"><div class="step"><h3 class="h3">還沒有隊伍</h3><p class="mut">進入比賽頁，看推薦的隊伍並送出申請；或發布「我在找隊伍」，讓隊長邀請你。</p></div><div class="step"><h3 class="h3">已經有一半隊伍</h3><p class="mut">發布招募，寫清楚缺少的角色與時間，系統會推薦適合的人讓你邀請。</p></div></div></div>
+<div class="sect"><h2 class="h2" style="margin-bottom:8px">2. 契合度怎麼算</h2><p class="mut" style="margin-bottom:16px">由四個條件加權計算，低於 50% 的組合不會出現在推薦中。</p><div class="bars">${[["技能互補",40],["投入時間",25],["參賽目標",20],["合作習慣",15]].map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${v*2.2}%"></i><span class="num">${v}%</span></div>`).join("")}</div></div>
+<div class="sect"><h2 class="h2" style="margin-bottom:8px">3. 評價規則</h2><p class="mut">只有一起完成比賽的隊友能互相評價，分「合作態度」與「專業能力」兩項，各 1–5 分。檔案上只顯示平均分數與評價人數，不顯示個別評語。</p></div>
+<div class="sect"><h2 class="h2" style="margin-bottom:8px">4. 保護自己</h2><ul class="mut" style="padding-left:20px;margin:0;display:grid;gap:6px"><li>雙方接受後才會看到對方的 Line ID。</li><li>平台上不會有任何付費招募，遇到要求付款請直接檢舉。</li><li>第一次見面建議約在校內公共空間。</li><li>每個檔案與對話都有「檢舉」與「封鎖」。</li></ul></div>
+<div class="sect"><button class="btn pri lg" data-go="${S.user&&S.user.done?"foryou":"login"}">${S.user&&S.user.done?"看推薦給我的隊伍":"免費開始找隊友"}</button></div></div>`;
+V.comps=()=>{
+  const cat=draft.cat||"全部",q=(draft.q||"").trim();
+  const list=COMPS.filter(c=>(cat==="全部"||c.cat===cat)&&(!q||c.name.includes(q)||c.org.includes(q))).sort((a,b)=>a.d-b.d);
+  return `<div class="wrap page"><h1 class="h1">比賽</h1><p class="mut" style="margin:4px 0 20px">依截止日排序，點進比賽查看正在招募的隊伍。</p>
+  <input class="inp" id="q" type="search" placeholder="搜尋比賽或主辦單位" value="${esc(q)}" style="max-width:420px;margin-bottom:12px" aria-label="搜尋比賽">
+  <div class="chips" role="group" aria-label="類別">${CATS.map(c=>`<button class="tag ${c===cat?"on":""}" data-act="cat" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("")}</div>
+  <div class="grid" style="margin-top:20px">${list.map(compCard).join("")||""}</div>${list.length?"":empty("沒有符合的比賽","換個關鍵字或類別試試看。",`<button class="btn sec" data-act="cat" data-c="全部">清除篩選</button>`)}</div>`;
+};
+V.comp=()=>{
+  const c=comp(R.id),me=meP();
+  const ts=allTeams().filter(t=>t.c===c.id).map(t=>({t,s:score(t,me)})).sort((a,b)=>(b.s?.v||0)-(a.s?.v||0));
+  const myPost=S.teams.find(t=>t.c===c.id);
+  const seekers=(SEEK0[c.id]||[]).map(per).filter(p=>!S.block.includes(p.id)).sort((a,b)=>myPost?score(myPost,b).v-score(myPost,a).v:0);
+  const seeking=!!S.seek[c.id];
+  const acts=myPost?`<button class="btn pri lg blk" data-go="team" data-id="${myPost.id}">查看我的招募</button>`:`<button class="btn ${seeking?"sec":"pri"} lg blk" data-act="seek" data-c="${c.id}">${seeking?"✓ 隊長可以邀請你了":"讓隊長來邀請我"}</button><button class="btn sec lg blk" data-go="newteam" data-id="${c.id}">我有隊伍，要找人</button>`;
+  $("#sticky").innerHTML=myPost?`<button class="btn pri lg" style="flex:1" data-go="team" data-id="${myPost.id}">查看我的招募</button>`:`<button class="btn sec lg" data-go="newteam" data-id="${c.id}">我要找人</button><button class="btn ${seeking?"sec":"pri"} lg" style="flex:1" data-act="seek" data-c="${c.id}">${seeking?"✓ 隊長可以邀請你":"讓隊長來邀請我"}</button>`;
+  $("#sticky").classList.add("show");
+  return `<div class="wrap page">${backB()}<div class="split"><div><div class="row" style="margin-bottom:12px"><div class="org">${esc(c.org[0])}</div><div class="kick">${esc(c.org)} · ${esc(c.cat)}</div></div><h1 class="h1">${esc(c.name)}</h1><div class="meta mob" style="margin-top:8px">${ddl(c)}<span>截止 ${md(dl(c.d))}</span><span>${esc(c.size)}</span></div><p style="margin-top:12px;max-width:640px">${esc(c.desc)}</p><p class="note" style="margin-top:8px">報名辦法以主辦單位公告為準。</p>
+  <div class="sect"><div class="sect-h"><h2 class="h2">正在招募的隊伍 <span class="mut num">${ts.length}</span></h2>${me?"":`<button class="btn gho sm" data-go="login">看我跟哪隊最合 ›</button>`}</div><div class="grid">${ts.map(x=>teamCard(x.t,false)).join("")}</div></div>
+  <div class="sect" id="people"><div class="sect-h"><h2 class="h2">${myPost?"推薦你邀請的人":"正在找隊伍的人"} <span class="mut num">${seekers.length+(seeking?1:0)}</span></h2></div>${seekers.length?`<div class="grid">${seekers.map(p=>personCard(p,myPost)).join("")}</div>`:empty("目前沒有人在找隊伍","按「讓隊長來邀請我」，你就會出現在這裡。")}${seeking?`<p class="small mut" style="margin-top:12px">你也在這份名單中，隊長可以直接邀請你。</p>`:""}</div></div>
+  <aside class="aside dsk"><div class="panel"><dl class="sunk"><div><dt>截止日</dt><dd class="num">${md(dl(c.d))}</dd></div><div><dt>剩餘</dt><dd class="num">${c.d} 天</dd></div><div><dt>隊伍人數</dt><dd>${esc(c.size)}</dd></div><div><dt>類別</dt><dd>${esc(c.cat)}</dd></div></dl><div class="dsk" style="display:grid;gap:8px">${acts}</div><p class="small mut">${myPost?"下方是依契合度排序的推薦人選，點「邀請加入」即可。":"不想一隊一隊申請？按「讓隊長來邀請我」，隊長就能直接邀請你。"}</p></div></aside></div></div>`;
+};
+V.team=()=>{
+  const t=team(R.id),c=comp(t.c),me=meP(),mine=t.lead==="me",sc=mine?null:score(t,me);
+  const st=S.apps[t.id];
+  let cta;
+  if(mine)cta=`<button class="btn pri lg blk" data-go="comp" data-id="${c.id}">邀請正在找隊伍的人</button>`;
+  else if(st==="ok")cta=`<button class="btn pri lg blk" data-act="openchat" data-t="${t.id}">前往隊伍對話</button>`;
+  else if(st==="wait")cta=`<button class="btn lg blk" disabled>已申請 · 隊長回覆後會通知你</button>`;
+  else cta=`<button class="btn pri lg blk" data-act="apply" data-t="${t.id}">申請加入</button>`;
+  $("#sticky").innerHTML=cta.replace("blk","");$("#sticky").firstElementChild.style.flex="1";$("#sticky").classList.add("show");
+  const sty=STYQ.map((q,i)=>`<div><dt>${q[0]}</dt><dd>${styTxt(t.sty,i)}</dd></div>`).join("");
+  return `<div class="wrap page">${backB()}<div class="split"><div><button class="kick" data-go="comp" data-id="${c.id}" style="background:none;border:0;padding:0;cursor:pointer;min-height:44px;text-align:left">${esc(c.name)} ›</button><h1 class="h1" style="margin-top:4px">${esc(t.name)}</h1><p style="margin-top:12px;max-width:640px">${esc(t.idea)}</p>
+  ${sc?`<div class="panel mob" style="margin-top:20px"><div class="ctop"><div class="h3">你與這支隊伍的契合度</div><span class="mn big">${sc.v}%</span></div>${sc.rs.length?`<ul class="reasons">${sc.rs.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}<p class="small mut">隊長接受申請後，才會開啟對話並交換 Line。</p></div>`:mine?`<p class="mob small mut" style="margin-top:16px">這是你發布的招募，到比賽頁邀請正在找隊伍的人。</p>`:`<div class="panel mob" style="margin-top:20px"><div class="h3">想知道你適不適合？</div><p class="small mut">登入並建立檔案後，會顯示契合度與原因。</p></div>`}
+  <div class="sect" style="margin-top:28px"><h2 class="h3" style="margin-bottom:12px">缺少的角色</h2><div class="tags">${t.need.map(s=>`<span class="tag need">${esc(s)}</span>`).join("")}${t.nb?`<span class="bd a">歡迎新手</span>`:""}</div></div>
+  <div class="sect" style="margin-top:28px"><h2 class="h3" style="margin-bottom:12px">合作方式</h2><dl class="sunk"><div><dt>每週投入</dt><dd>${HRL[t.h].replace("每週 ","")}</dd></div><div><dt>目標</dt><dd>${GOAL[t.goal]}</dd></div>${sty}</dl></div>
+  <div class="sect" style="margin-top:28px"><h2 class="h3" style="margin-bottom:4px">目前成員 <span class="mut num">${t.m.length} / ${t.max}</span></h2>${t.m.map((id,i)=>{const p=per(id);return `<div class="li">${av(p.name)}<div style="flex:1"><b>${esc(p.name)}</b>${i===0?` <span class="bd b">隊長</span>`:""}<div class="small mut">${esc(p.dept)} · ${p.sk.map(esc).join("、")}</div></div>${id!=="me"?`<button class="btn gho sm" data-go="user" data-id="${id}">檔案</button>`:""}</div>`}).join("")}</div></div>
+  <aside class="aside dsk"><div class="panel">${sc?`<div class="ctop"><div><div class="kick">你與這支隊伍</div><div class="h3">契合度</div></div><div class="match"><span class="mn" style="font-size:32px;line-height:36px">${sc.v}%</span></div></div>${sc.rs.length?`<ul class="reasons">${sc.rs.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}`:mine?`<div class="h3">這是你發布的招募</div><p class="small mut">到比賽頁邀請正在找隊伍的人，對方接受後會出現在訊息中。</p>`:`<div class="h3">想知道你適不適合？</div><p class="small mut">登入並建立檔案後，會顯示契合度與原因。</p>`}<div class="dsk">${cta}</div><p class="small mut">${mine?"":"送出申請後，隊長接受才會開啟對話並交換 Line。"}</p></div></aside></div></div>`;
+};
+V.user=()=>{
+  const p=per(R.id),my=S.teams[S.teams.length-1];
+  const inv=my&&S.invites.find(i=>i.out&&i.p===p.id&&i.t===my.id);
+  return `<div class="wrap page form">${backB()}<div class="row" style="gap:16px">${av(p.name,"av lgav")}<div><h1 class="h1">${esc(p.name)}</h1><div class="mut">${esc(p.dept)} · ${esc(p.yr)} <span class="bd b">已驗證學生</span></div></div></div>
+  <p style="margin-top:20px">${esc(p.bio)}</p>
+  <dl class="sunk" style="margin-top:20px"><div><dt>合作態度</dt><dd class="num">${p.rn?p.rc.toFixed(1)+" / 5":"尚無評價"}</dd></div><div><dt>專業能力</dt><dd class="num">${p.rn?p.rp.toFixed(1)+" / 5":"尚無評價"}</dd></div><div><dt>完成比賽</dt><dd class="num">${p.done} 場（${p.rn} 則評價）</dd></div><div><dt>每週投入</dt><dd>${HRL[p.h].replace("每週 ","")}</dd></div><div><dt>目標</dt><dd>${GOAL[p.goal]}</dd></div></dl>
+  <div class="sect" style="margin-top:24px"><h2 class="h3" style="margin-bottom:12px">專長</h2><div class="tags">${p.sk.map(s=>`<span class="tag" style="cursor:default">${esc(s)}</span>`).join("")}</div></div>
+  <div class="sect" style="margin-top:24px"><h2 class="h3" style="margin-bottom:12px">合作習慣</h2><dl class="sunk">${STYQ.map((q,i)=>`<div><dt>${q[0]}</dt><dd>${styTxt(p.sty,i)}</dd></div>`).join("")}</dl></div>
+  <div class="sect row uacts" style="flex-wrap:wrap;margin-top:28px">${my?(inv?`<span class="bd b">已邀請加入「${esc(my.name)}」</span>`:`<button class="btn pri" data-act="invite" data-p="${p.id}" data-t="${my.id}">邀請加入「${esc(my.name)}」</button>`):`<button class="btn sec" data-go="newteam">先發布找隊友，才能邀請</button>`}<button class="btn dan sm" data-act="report" data-p="${p.id}">檢舉</button><button class="btn gho sm" data-act="block" data-p="${p.id}" style="color:var(--muted)">封鎖</button></div></div>`;
+};
+V.login=()=>`<div class="wrap page form" style="max-width:440px">${backB()}<h1 class="h1">用學校信箱開始</h1><p class="mut" style="margin:8px 0 24px">不需要密碼。只接受 .edu.tw 信箱，確保每位隊友都是真的學生。</p>
+<form id="fLogin" novalidate><div class="field"><label for="email">學校信箱</label><input class="inp" id="email" type="email" autocomplete="email" placeholder="name@smail.nchu.edu.tw" value="${esc(S.pendingEmail)}"><p class="help" id="eh">我們會寄 6 位數驗證碼給你，註冊和登入都用這個。</p></div><button class="btn pri lg blk">取得驗證碼</button></form>
+<p class="small mut" style="margin-top:20px">註冊即表示你同意遵守平台規範：不收費招募、不冒用他人身分。</p></div>`;
+V.verify=()=>`<div class="wrap page form" style="max-width:440px">${backB()}<h1 class="h1">輸入驗證碼</h1><p class="mut" style="margin:8px 0 20px">已寄到 <b>${esc(S.pendingEmail)}</b> <button class="btn gho sm" data-go="login">更改</button></p><div class="codebox">示範版本不會真的寄信，請輸入驗證碼 <b class="num">${esc(S.code)}</b></div>
+<form id="fCode" novalidate><div class="field"><label for="code">6 位數驗證碼</label><input class="inp num" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="letter-spacing:.3em;font-size:20px"><p class="help" id="ch">輸入 6 碼後會自動驗證。</p></div><button class="btn pri lg blk">驗證並繼續</button></form><p class="small mut" style="margin-top:16px">沒收到？請檢查垃圾郵件匣，或 <button class="btn gho sm" data-act="resend">重新寄送</button></p></div>`;
+V.onb=()=>{
+  const u=S.user,s=onb,r=draft.ret;
+  const opts=(name,list,val)=>list.map(([v,l,sub])=>`<button type="button" class="optb ${val===v?"on":""}" data-act="opt" data-n="${name}" data-v="${v}" aria-pressed="${val===v}"><span><b>${l}</b>${sub?`<br><span class="small">${sub}</span>`:""}</span></button>`).join("");
+  const n=fitCount(u);
+  const live=`<div class="panel" style="background:var(--brand-soft);border-color:transparent;color:var(--brand-t);margin-bottom:20px" aria-live="polite">${u.sk.length?`<span>目前有 <b class="num" style="font-size:20px">${n}</b> 支隊伍與你的契合度超過 50%</span>`:`<span>選好專長後，這裡會即時顯示適合你的隊伍數。</span>`}</div>`;
+  let body,title,btn;
+  if(s===1){title="3 個問題，找到適合你的隊伍";btn="下一步";
+  body=`<div class="field"><span class="flabel">你能負責什麼？（可複選）</span><div class="tags" style="margin-top:4px">${SK.map(k=>`<button type="button" class="tag ${u.sk.includes(k)?"on":""}" data-act="sk" data-k="${k}" aria-pressed="${u.sk.includes(k)}">${k}</button>`).join("")}</div><p class="help" id="skh">沒有經驗也沒關係，選你願意負責的部分。</p></div>
+  <div class="field"><span class="flabel">每週可以投入多少時間？</span><div class="opt" style="grid-template-columns:1fr 1fr">${opts("h",Object.keys(HRL).map(k=>[k,HRL[k].replace("每週 ","")]),u.h)}</div></div>
+  <div class="field"><span class="flabel">這次參賽的目標？</span><div class="opt" style="grid-template-columns:1fr 1fr">${opts("goal",[["win","認真拿獎"],["learn","參賽學經驗"]],u.goal)}</div></div>${live}`}
+  else{title="最後一步：隊長會看到的資料";btn=r&&r.act==="apply"?"完成，繼續申請":r&&r.act==="seek"?"完成，讓隊長邀請我":"完成，看推薦隊伍";
+  body=`<div class="field"><label for="nm">顯示名稱</label><input class="inp" id="nm" value="${esc(u.name)}" maxlength="12" autocomplete="nickname"><p class="help" id="nmh"></p></div>
+  <div class="opt" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px"><div class="field"><label for="dp">系所</label><select class="inp" id="dp"><option value="">請選擇</option>${DEPTS.map(d=>`<option ${u.dept===d?"selected":""}>${d}</option>`).join("")}</select></div>
+  <div class="field"><label for="yr">年級</label><select class="inp" id="yr"><option value="">請選擇</option>${["大一","大二","大三","大四","碩士班"].map(y=>`<option ${u.yr===y?"selected":""}>${y}</option>`).join("")}</select></div></div><p class="help" id="dph" style="margin:-12px 0 16px"></p>
+  <div class="field"><span class="flabel">參賽經驗</span><div class="opt" style="grid-template-columns:1fr 1fr">${opts("exp",[["0","第一次參賽"],["1","參加過比賽"]],u.exp)}</div></div>
+  <details ${draft.so?"open":""} id="sodet" style="margin-bottom:16px"><summary>合作習慣（選填，填了推薦更準）</summary><div style="padding-top:12px">${STYQ.map((q,i)=>`<div class="field"><span class="flabel">${q[0]}</span><div class="opt" style="grid-template-columns:1fr 1fr">${opts("sty"+i,[[q[1],q[2]],[q[3],q[4]]],u.sty[i])}</div></div>`).join("")}</div></details>
+  <div class="field"><label for="ln">Line ID（選填）</label><input class="inp" id="ln" value="${esc(u.line||"")}" placeholder="雙方同意組隊後才會顯示"></div>`}
+  return `<div class="wrap page form">${s>1?`<button class="back" data-act="onbBack">‹ 上一步</button>`:""}<div class="kick">建立檔案 · ${s} / 2</div><div class="prog">${[1,2].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div><h1 class="h1" style="margin-bottom:20px">${title}</h1>${body}<button class="btn pri lg blk" data-act="onbNext">${btn}</button></div>`;
+};
+V.foryou=()=>{
+  const me=meP();
+  const list=allTeams().filter(t=>t.lead!=="me"&&!t.m.includes("me")).map(t=>({t,s:score(t,me)})).filter(x=>x.s.v>=50).sort((a,b)=>b.s.v-a.s.v);
+  const top=list[0];
+  return `<div class="wrap page"><h1 class="h1">為你推薦的隊伍</h1><p class="mut" style="margin:4px 0 24px">依契合度排序，只列出 50% 以上的隊伍。</p>
+  ${top?`<div class="panel" style="margin-bottom:24px;grid-template-columns:minmax(0,1fr)"><div class="ctop"><div><div class="kick">最適合你 · ${esc(comp(top.t.c).name)}</div><h2 class="h2">${esc(top.t.name)}</h2></div><div class="match"><span class="mn big" style="font-size:32px;line-height:36px">${top.s.v}%</span><span class="ml">契合度</span></div></div><ul class="reasons">${top.s.rs.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><div class="row" style="flex-wrap:wrap">${S.apps[top.t.id]?`<span class="bd b">已申請</span>`:`<button class="btn pri" data-act="apply" data-t="${top.t.id}">申請加入</button>`}<button class="btn sec" data-go="team" data-id="${top.t.id}">看隊伍詳情</button>${ddl(comp(top.t.c))}</div></div>`:""}
+  ${list.length>1?`<div class="grid">${list.slice(1).map(x=>teamCard(x.t)).join("")}</div>`:list.length?"":empty("目前沒有契合度夠高的隊伍","到比賽頁發布「我在找隊伍」，讓隊長主動邀請你。",`<button class="btn pri" data-go="comps">瀏覽比賽</button>`)}</div>`;
+};
+V.newteam=()=>{
+  const ex=S.teams.find(t=>t.c===R.id);
+  if(ex){R={v:"team",id:ex.id};return V.team()}
+  const d=draft.nt||(draft.nt={c:R.id||COMPS[0].id,name:"",idea:"",n:"2",need:[],h:"4-6",goal:"win",nb:true});
+  return `<div class="wrap page form">${backB()}<h1 class="h1">找隊友</h1><p class="mut" style="margin:4px 0 24px">填好隊名和缺少的角色就能發布，接著馬上看到推薦人選。</p>
+  <div class="field"><label for="ntc">比賽</label><select class="inp" id="ntc">${COMPS.map(c=>`<option value="${c.id}" ${d.c===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
+  <div class="field"><label for="ntn">隊伍名稱</label><input class="inp" id="ntn" maxlength="20" value="${esc(d.name)}" placeholder="例如：智慧校園回收站"><p class="help" id="ntnh"></p></div>
+  <div class="field"><span class="flabel">缺少的角色（至少 1 項）</span><div class="tags" style="margin-top:4px">${SK.map(k=>`<button type="button" class="tag ${d.need.includes(k)?"on":""}" data-act="ntneed" data-k="${k}" aria-pressed="${d.need.includes(k)}">${k}</button>`).join("")}</div><p class="help" id="ntkh"></p></div>
+  <div class="field"><label for="nth">每週需要投入</label><select class="inp" id="nth">${Object.keys(HRL).map(k=>`<option value="${k}" ${d.h===k?"selected":""}>${HRL[k]}</option>`).join("")}</select></div>
+  <div class="field"><span class="flabel">參賽目標</span><div class="opt" style="grid-template-columns:1fr 1fr">${[["win","認真拿獎"],["learn","參賽學經驗"]].map(([v,l])=>`<button type="button" class="optb ${d.goal===v?"on":""}" data-act="ntgoal" data-v="${v}">${l}</button>`).join("")}</div></div>
+  <label class="row chk" style="margin-bottom:20px;cursor:pointer"><input type="checkbox" id="ntnb" ${d.nb?"checked":""} style="width:20px;height:20px;accent-color:var(--brand)"> 歡迎沒有參賽經驗的新手</label>
+  <div class="field"><label for="nti">點子簡述（選填，120 字內）</label><textarea class="inp" id="nti" maxlength="120" placeholder="想解決什麼問題、打算怎麼做">${esc(d.idea)}</textarea></div>
+  <div class="field"><label for="ntm">目前人數（含你）</label><select class="inp" id="ntm">${["1","2","3","4"].map(n=>`<option ${d.n===n?"selected":""}>${n}</option>`).join("")}</select></div>
+
+  <button class="btn pri lg blk" data-act="ntsubmit">發布並查看推薦人選</button></div>`;
+};
+V.inbox=()=>{
+  const tab=R.tab||"req";
+  const reqs=S.invites.filter(i=>!i.out||i.st!=="ok");
+  const reqH=reqs.length?reqs.slice().reverse().map(i=>{const t=team(i.t),p=per(i.p);
+    if(i.out)return `<div class="li">${av(p.name)}<div style="flex:1"><b>你邀請了 ${esc(p.name)}</b><div class="small mut">加入「${esc(t.name)}」· 等待對方回覆</div></div><span class="bd">等待中</span></div>`;
+    return `<div class="li" style="align-items:flex-start">${av(p.name)}<div style="flex:1;display:grid;gap:8px"><div><b>${esc(p.name)} 邀請你加入「${esc(t.name)}」</b><div class="small mut">${esc(comp(t.c).name)} · 契合度 ${score(t,meP()).v}%</div></div><p class="small" style="background:var(--sunken);padding:10px 12px;border-radius:10px">${esc(i.msg)}</p>${i.st==="new"?`<div class="row invacts" style="flex-wrap:wrap;gap:8px"><button class="btn sec sm" data-act="decline" data-i="${i.id}">婉拒</button><button class="btn gho sm" data-go="team" data-id="${t.id}">看隊伍</button><button class="btn pri sm" data-act="accept" data-i="${i.id}">接受邀請</button></div>`:`<span class="bd ${i.st==="ok"?"b":""}">${i.st==="ok"?"已接受":"已婉拒"}</span>`}</div></div>`}).join(""):empty("還沒有邀請","在比賽頁發布「我在找隊伍」，隊長就能邀請你。",`<button class="btn pri" data-go="comps">瀏覽比賽</button>`);
+  const thH=S.threads.length?S.threads.slice().reverse().map(th=>{const t=team(th.t),last=th.msgs[th.msgs.length-1];return `<button class="li" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left" data-act="chat" data-i="${th.id}">${av(t.name)}<div style="flex:1"><b>${esc(t.name)}</b><div class="small mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last.tx)}</div></div>${th.unread?`<span class="bd d">新訊息</span>`:""}</button>`}).join(""):empty("還沒有對話","申請或邀請被接受後，就會在這裡開啟隊伍對話。");
+  return `<div class="wrap page form"><h1 class="h1" style="margin-bottom:16px">訊息</h1><div class="tabs" role="tablist"><button role="tab" class="${tab==="req"?"on":""}" data-act="tab" data-t="req">邀請與申請 ${S.invites.filter(i=>i.st==="new").length?`<span class="bd d">${S.invites.filter(i=>i.st==="new").length}</span>`:""}</button><button role="tab" class="${tab==="chat"?"on":""}" data-act="tab" data-t="chat">隊伍對話</button></div>${tab==="req"?reqH:thH}</div>`;
+};
+V.chat=()=>{
+  const th=S.threads.find(x=>x.id===R.id),t=team(th.t);th.unread=false;S.unread=S.threads.filter(x=>x.unread).length;save();
+  const others=t.m.filter(id=>id!=="me").map(per);
+  return `<div class="wrap page form">${backB()}<div class="ctop"><div><div class="kick">${esc(comp(t.c).name)}</div><h1 class="h2">${esc(t.name)}</h1></div><button class="btn gho sm" data-go="team" data-id="${t.id}">隊伍資訊</button></div>
+  <div class="panel" style="margin-top:16px;grid-template-columns:minmax(0,1fr)"><div class="kick">已成隊 · 可以互加 Line</div>${others.map(p=>`<div class="row">${av(p.name)}<div style="flex:1"><b>${esc(p.name)}</b><div class="small mut num">Line ID：${esc(p.line)}</div></div><button class="btn sec sm" data-act="copy" data-v="${esc(p.line)}">複製</button></div>`).join("")}</div>
+  <div class="chat" id="chatlog">${th.msgs.map(m=>`<div class="msg ${m.me?"me":m.sys?"sys":""}">${m.me||m.sys?"":`<div class="small" style="font-weight:600">${esc(m.who)}</div>`}${esc(m.tx)}</div>`).join("")}</div>
+  <form class="compose" id="fMsg"><input class="inp" id="msg" placeholder="輸入訊息" autocomplete="off" aria-label="訊息"><button class="btn pri" style="height:44px">傳送</button></form>
+  <div class="row" style="justify-content:flex-end"><button class="btn gho sm" style="color:var(--danger)" data-act="report" data-p="${others[0]?.id||""}">檢舉這個對話</button></div></div>`;
+};
+V.me=()=>{
+  const u=S.user;
+  const mine=allTeams().filter(t=>t.lead==="me"||t.m.includes("me"));
+  const pend=S.past&&!S.reviews.pt1;
+  return `<div class="wrap page"><div class="split"><div><div class="row" style="gap:16px">${av(u.name,"av lgav")}<div><h1 class="h1">${esc(u.name)}</h1><div class="mut">${esc(u.dept)} · ${esc(u.yr)} <span class="bd b">已驗證學生</span></div></div></div>
+  ${pend?`<div class="panel" style="margin-top:24px;border-color:var(--accent);grid-template-columns:minmax(0,1fr)"><div class="kick">待完成 · 1 場比賽</div><div class="h3">為「課表衝堂提醒 App」的隊友評價</div><p class="small mut">2026 春季校園黑客松已結束。你的評價會幫助下一位找隊友的同學。</p><div><button class="btn pri" data-go="review" data-id="pt1">評價隊友</button></div></div>`:""}
+  <div class="sect"><h2 class="h2" style="margin-bottom:12px">我的隊伍</h2>${mine.length?mine.map(t=>`<div class="li">${av(t.name)}<div style="flex:1"><b>${esc(t.name)}</b><div class="small mut">${esc(comp(t.c).name)} · ${t.lead==="me"?"隊長":"成員"} · ${t.m.length} / ${t.max} 人</div></div><button class="btn sec sm" data-go="team" data-id="${t.id}">查看</button></div>`).join(""):`<p class="mut">還沒有隊伍。<button class="btn gho" data-go="foryou">看看推薦 ›</button></p>`}
+  ${S.past?`<div class="li">${av("課表")}<div style="flex:1"><b>課表衝堂提醒 App</b><div class="small mut">2026 春季校園黑客松 · 已結束</div></div><span class="bd ${S.reviews.pt1?"b":"a"}">${S.reviews.pt1?"已評價":"待評價"}</span></div>`:""}</div>
+  <div class="sect"><h2 class="h2" style="margin-bottom:12px">我在找隊伍的比賽</h2>${Object.keys(S.seek).filter(k=>S.seek[k]).length?Object.keys(S.seek).filter(k=>S.seek[k]).map(k=>`<div class="li"><div style="flex:1"><b>${esc(comp(k).name)}</b><div class="small mut">隊長可以看到你並邀請你</div></div><button class="btn gho sm" data-act="seek" data-c="${k}">取消</button></div>`).join(""):`<p class="mut">尚未在任何比賽發布找隊伍。</p>`}</div></div>
+  <aside class="aside"><div class="panel"><div class="h3">我的檔案</div><dl class="sunk" style="grid-template-columns:1fr"><div><dt>專長</dt><dd>${u.sk.map(esc).join("、")}</dd></div><div><dt>每週投入</dt><dd>${HRL[u.h]}</dd></div><div><dt>目標</dt><dd>${GOAL[u.goal]}</dd></div><div><dt>合作習慣</dt><dd>${u.sty==="---"?"未填寫（填了推薦更準）":STYQ.map((q,i)=>styTxt(u.sty,i)).join("、")}</dd></div><div><dt>Line ID</dt><dd>${u.line?esc(u.line)+"（成隊後才顯示）":"未填寫"}</dd></div></dl><button class="btn sec" data-act="edit">編輯檔案</button><button class="btn gho sm" data-act="logout" style="justify-self:start;color:var(--muted)">登出</button></div></aside></div></div>`;
+};
+V.review=()=>{
+  const mates=["p1","p2"].map(per);const r=draft.rv||(draft.rv={});
+  if(S.reviews.pt1)return `<div class="wrap page form">${empty("評價已送出","謝謝你！平均分數會在所有隊友評價完成後更新。",`<button class="btn pri" data-go="comps">看看下一個比賽</button>`)}</div>`;
+  const row=(p,k,l)=>`<div style="display:grid;gap:6px"><span class="small mut">${l}</span><div class="stars" role="group" aria-label="${esc(p.name)} ${l}">${[1,2,3,4,5].map(n=>`<button class="${(r[p.id+k]||0)>=n?"on":""}" data-act="star" data-k="${p.id+k}" data-n="${n}" aria-label="${n} 分">★</button>`).join("")}</div></div>`;
+  return `<div class="wrap page form">${backB()}<div class="kick">2026 春季校園黑客松</div><h1 class="h1" style="margin-bottom:8px">評價「課表衝堂提醒 App」的隊友</h1><p class="mut" style="margin-bottom:24px">個別分數不會公開，檔案上只顯示平均分數與評價人數。</p>
+  ${mates.map(p=>`<div class="panel" style="margin-bottom:16px"><div class="row">${av(p.name)}<div><b>${esc(p.name)}</b><div class="small mut">${esc(p.dept)}</div></div></div><div class="row" style="flex-wrap:wrap;gap:20px">${row(p,"c","合作態度（準時、負責、溝通）")}${row(p,"p","專業能力")}</div><input class="inp" id="cm-${p.id}" placeholder="一句話評語（選填，不公開）" value="${esc(r[p.id+"m"]||"")}"></div>`).join("")}
+  <p class="help err" id="rvh"></p><button class="btn pri lg blk" data-act="rvsubmit">送出評價</button></div>`;
+};
+V.help=()=>`<div class="wrap page form" style="max-width:720px"><h1 class="h1">幫助中心</h1><p class="mut" style="margin:4px 0 20px">找不到答案？寫信到 projectlinknchu@gmail.com，我們會在 48 小時內回覆。</p>
+${[["誰可以使用？","擁有 .edu.tw 學校信箱的大專院校學生。目前先在中興大學試營運。"],["需要付費嗎？","不用，學生使用完全免費。"],["沒有參賽經驗可以加入嗎？","可以。建立檔案時選「第一次參賽」，並優先申請標示「歡迎新手」的隊伍。"],["契合度是怎麼算的？","技能互補 40%、投入時間 25%、參賽目標 20%、合作習慣 15%。詳細說明在「使用方式」頁。"],["什麼時候別人會看到我的 Line？","只有雙方都同意組隊後，隊伍成員才看得到彼此的 Line ID。"],["想退出隊伍怎麼辦？","請先在隊伍對話中告知隊友，再寫信給我們處理；中途退出不會被自動扣分，但隊友仍可評價。"]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}
+<div class="sect panel"><h2 class="h3">檢舉或回報問題</h2><div class="field" style="margin:0"><label for="hr1">類型</label><select class="inp" id="hr1"><option>冒用身分 / 假帳號</option><option>騷擾或不當言論</option><option>要求付費</option><option>中途失聯</option><option>網站問題或建議</option></select></div><div class="field" style="margin:0"><label for="hr2">說明</label><textarea class="inp" id="hr2" placeholder="發生了什麼事？若是使用者，請寫下對方名稱。"></textarea><p class="help" id="hrh"></p></div><div><button class="btn pri" data-act="helpsend">送出</button></div></div></div>`;
+function render(){
+  $("#sticky").classList.remove("show");$("#sticky").innerHTML="";
+  if(["foryou","inbox","me","chat","review"].includes(R.v)&&!(S.user&&S.user.done)){draft.ret={v:R.v,id:R.id};R={v:S.user?"onb":"login"}}
+  if(R.v==="verify"&&!S.code)R={v:"login"};
+  if(R.v==="onb"&&!S.user)R={v:"login"};
+  $("#app").innerHTML=(V[R.v]||V.home)();
+  chrome();
+  const cl=$("#chatlog");if(cl)cl.scrollIntoView({block:"end"});
+  document.title=R.v==="home"?"ProjectLink 校園組隊":"ProjectLink";
+}
+function seedAfterOnboard(){
+  if(S.past)return;S.past=true;
+  S.invites.push({id:"i"+Date.now(),t:"t8",p:"p9",st:"new",msg:"嗨！看到你的檔案，我們的記帳 App 很需要會做企劃和行銷的人，每週大約 4–6 小時，有興趣聊聊嗎？"});
+}
+function openThread(tId,first){
+  let th=S.threads.find(x=>x.t===tId);
+  if(!th){const t=team(tId);th={id:"h"+Date.now(),t:tId,msgs:[{sys:1,tx:"雙方已同意組隊，現在可以開始討論分工。"}],unread:true};if(first)th.msgs.push({who:per(t.m[0]).name,tx:first});S.threads.push(th);S.unread=S.threads.filter(x=>x.unread).length}
+  return th;
+}
+function joinTeam(t){if(!t.m.includes("me"))t.m.push("me");if(t.id.startsWith("u"))return;S.joined=S.joined||[];if(!S.joined.includes(t.id))S.joined.push(t.id)}
+function restoreJoined(){(S.joined||[]).forEach(id=>{const t=TEAMS0.find(x=>x.id===id);if(t&&!t.m.includes("me"))t.m.push("me")})}
+restoreJoined();
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");
+  if(g){e.preventDefault();close();const v=g.dataset.go,id=g.dataset.id||null;
+    if(["foryou","inbox","me","newteam"].includes(v)&&!need(v,id))return;
+    if(v==="login"&&S.user&&S.user.done)return go("foryou");
+    if(v==="newteam"){draft.nt=null}
+    return go(v,id)}
+  const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
+  if(act==="back")return back();
+  if(act==="reset"){try{localStorage.removeItem(KEY)}catch(x){}location.reload();return}
+  if(act==="cat"){draft.cat=a.dataset.c;if(a.dataset.c==="全部")draft.q="";return render()}
+  if(act==="resend"){S.code=String(Math.floor(100000+Math.random()*900000));save();render();return toast("已重新寄送驗證碼")}
+  if(act==="seek"){if(!need("comp",a.dataset.c,"seek",a.dataset.c))return;const c=a.dataset.c;S.seek[c]=!S.seek[c];save();render();
+    if(S.seek[c])toast("已發布：隊長現在可以看到你",()=>{S.seek[c]=false;save();render()});else toast("已取消找隊伍");return}
+  if(act==="apply"){if(!need("team",a.dataset.t,"apply",a.dataset.t))return;return openApply(a.dataset.t)}
+  if(act==="close")return close();
+  if(act==="applysend"){const t=team(a.dataset.t);S.apps[t.id]="wait";save();close();render();toast("申請已送出，隊長回覆後會在「訊息」通知你");
+    setTimeout(()=>{S.apps[t.id]="ok";joinTeam(t);S.invites.filter(i=>!i.out&&i.t===t.id&&i.st==="new").forEach(i=>i.st="ok");openThread(t.id,`歡迎加入！我們這週四晚上 8 點在圖書館討論室開第一次會，可以嗎？`);save();render();toast(`${per(t.m[0]).name} 接受了你的申請`)},3500);return}
+  if(act==="openchat"){const th=openThread(a.dataset.t);save();return go("chat",th.id)}
+  if(act==="chat")return go("chat",a.dataset.i);
+  if(act==="tab"){R.tab=a.dataset.t;return render()}
+  if(act==="accept"){const i=S.invites.find(x=>x.id===a.dataset.i),t=team(i.t);i.st="ok";S.apps[t.id]="ok";joinTeam(t);const th=openThread(t.id,"太好了，歡迎加入！先把你加進我們的群組。");save();toast("已加入隊伍");return go("chat",th.id)}
+  if(act==="decline"){const i=S.invites.find(x=>x.id===a.dataset.i);i.st="no";save();render();toast("已婉拒邀請",()=>{i.st="new";save();render()});return}
+  if(act==="invite"){if(!need("comp"))return;const p=per(a.dataset.p),t=team(a.dataset.t);const inv={id:"o"+Date.now(),out:true,p:p.id,t:t.id,st:"wait"};S.invites.push(inv);save();render();toast(`已邀請 ${p.name}`);
+    setTimeout(()=>{inv.st="ok";if(!t.m.includes(p.id))t.m.push(p.id);openThread(t.id);const th=S.threads.find(x=>x.t===t.id);th.msgs.push({who:p.name,tx:`謝謝邀請！我加入了，${HRL[p.h].replace("每週 ","每週")}都可以配合。`});th.unread=true;S.unread=S.threads.filter(x=>x.unread).length;save();render();toast(`${p.name} 接受了邀請`)},4000);return}
+  if(act==="report"){const p=per(a.dataset.p);return sheet(`<h2 class="h2">檢舉${p?" "+esc(p.name):""}</h2><div class="field" style="margin-top:16px"><label for="rp1">原因</label><select class="inp" id="rp1"><option>冒用身分 / 假帳號</option><option>騷擾或不當言論</option><option>要求付費</option><option>中途失聯</option><option>其他</option></select></div><div class="field"><label for="rp2">補充說明（選填）</label><textarea class="inp" id="rp2"></textarea></div><div class="row acts" style="justify-content:flex-end;gap:8px"><button class="btn sec" data-act="close">取消</button><button class="btn dan" data-act="reportsend">送出檢舉</button></div>`)}
+  if(act==="reportsend"){close();return toast("已收到檢舉，我們會在 48 小時內處理")}
+  if(act==="block"){const id=a.dataset.p;return sheet(`<h2 class="h2">封鎖 ${esc(per(id).name)}？</h2><p class="mut" style="margin:8px 0 20px">對方將無法邀請你或傳訊息給你，你也不會在名單中看到對方。</p><div class="row acts" style="justify-content:flex-end;gap:8px"><button class="btn sec" data-act="close">取消</button><button class="btn dan" data-act="blockok" data-p="${id}">封鎖</button></div>`)}
+  if(act==="blockok"){S.block.push(a.dataset.p);save();close();toast("已封鎖");return back()}
+  if(act==="copy"){const v=a.dataset.v;try{navigator.clipboard.writeText(v).then(()=>toast("已複製 Line ID"),()=>toast("Line ID："+v))}catch(x){toast("Line ID："+v)}return}
+  if(act==="sk"){const k=a.dataset.k,u=S.user;u.sk=u.sk.includes(k)?u.sk.filter(x=>x!==k):u.sk.concat(k);return render()}
+  if(act==="opt"){const n=a.dataset.n,v=a.dataset.v,u=S.user;if(n.startsWith("sty")){const i=+n[3];const s=u.sty.split("");s[i]=v;u.sty=s.join("")}else u[n]=v;
+    readOnb();return render()}
+  if(act==="onbBack"){readOnb();onb--;return render()}
+  if(act==="onbNext"){readOnb();const u=S.user;
+    if(onb===1&&!u.sk.length){const h=$("#skh");h.textContent="請至少選擇 1 項專長。";h.classList.add("err");h.scrollIntoView({block:"center"});return}
+    if(onb===1){onb=2;render();window.scrollTo(0,0);return}
+    let bad=false;
+    if(!u.name){$("#nm").classList.add("err");$("#nmh").textContent="請填寫顯示名稱。";$("#nmh").className="help err";bad=true}
+    if(!u.dept||!u.yr){$("#dph").textContent="請選擇系所與年級。";$("#dph").className="help err";bad=true}
+    if(bad)return;
+    u.done=true;seedAfterOnboard();save();const r=draft.ret;draft.ret=null;HIST=[];
+    if(r&&r.v&&r.v!=="onb"){go(r.v,r.id,null,false);
+      if(r.act==="apply")return openApply(r.arg);
+      if(r.act==="seek"){S.seek[r.arg]=true;save();render();return toast("檔案已完成，隊長現在可以邀請你")}
+      return toast("檔案已完成")}
+    toast("檔案已完成，以下是適合你的隊伍");return go("foryou",null,null,false)}
+  if(act==="edit"){onb=1;return go("onb")}
+  if(act==="logout"){S.user.done=false;S.user=null;save();HIST=[];return go("home",null,null,false)}
+  if(act==="ntneed"){readNt();const d=draft.nt,k=a.dataset.k;d.need=d.need.includes(k)?d.need.filter(x=>x!==k):d.need.concat(k);return render()}
+  if(act==="ntgoal"){readNt();draft.nt.goal=a.dataset.v;return render()}
+  if(act==="ntsubmit"){readNt();const d=draft.nt;let bad=false;
+    if(!d.name.trim()){$("#ntnh").textContent="請填寫隊伍名稱。";$("#ntnh").className="help err";$("#ntn").classList.add("err");bad=true}
+    if(!d.need.length){$("#ntkh").textContent="請至少選擇 1 個缺少的角色。";$("#ntkh").className="help err";bad=true}
+    if(bad)return;
+    const extra=Math.max(0,+d.n-1);const t={id:"u"+Date.now(),c:d.c,name:d.name.trim(),idea:d.idea.trim()||"點子討論中，歡迎一起發想。",m:["me"].concat(PEOPLE.filter(p=>!(SEEK0[d.c]||[]).includes(p.id)).slice(0,extra).map(p=>p.id)),max:Math.max(+d.n+d.need.length,3),need:d.need,h:d.h,goal:d.goal,sty:S.user.sty,nb:d.nb,lead:"me"};
+    S.teams.push(t);save();draft.nt=null;toast("招募已發布，下方是推薦人選");return go("comp",t.c,null,false)}
+  if(act==="star"){draft.rv[a.dataset.k]=+a.dataset.n;["p1","p2"].forEach(id=>{const el=$("#cm-"+id);if(el)draft.rv[id+"m"]=el.value});return render()}
+  if(act==="rvsubmit"){const r=draft.rv||{};const miss=["p1c","p1p","p2c","p2p"].some(k=>!r[k]);if(miss){$("#rvh").textContent="每位隊友的兩個項目都需要評分。";return}S.reviews.pt1=true;save();toast("評價已送出");return render()}
+  if(act==="helpsend"){const tx=$("#hr2").value.trim();if(!tx){$("#hrh").textContent="請簡單描述發生的情況。";$("#hrh").className="help err";return}$("#hr2").value="";$("#hrh").textContent="";toast("已收到，我們會在 48 小時內回覆");return}
+});
+function openApply(id){const t=team(id);
+  return sheet(`<h2 class="h2">申請加入「${esc(t.name)}」</h2><p class="mut small" style="margin:6px 0 16px">隊長會看到你的檔案與這段話，已幫你寫好，可直接送出。</p><div class="field"><label for="apm">給隊長的話</label><textarea class="inp" id="apm" maxlength="200">你好！我會${esc(S.user.sk.slice(0,2).join("、"))}，每週可以投入${esc(HRL[S.user.h].replace("每週 ",""))}，想一起參加這個比賽。</textarea></div><div class="row acts" style="justify-content:flex-end;gap:8px"><button class="btn sec" data-act="close">取消</button><button class="btn pri" data-act="applysend" data-t="${t.id}">送出申請</button></div>`)}
+function readOnb(){const u=S.user;if(!u)return;const g=id=>document.getElementById(id);
+  if(g("nm"))u.name=g("nm").value.trim();if(g("dp"))u.dept=g("dp").value;if(g("yr"))u.yr=g("yr").value;if(g("hr"))u.h=g("hr").value;if(g("ln"))u.line=g("ln").value.trim()}
+function readNt(){const d=draft.nt,g=id=>document.getElementById(id);if(!d)return;d.c=g("ntc").value;d.name=g("ntn").value;d.idea=g("nti").value;d.n=g("ntm").value;d.h=g("nth").value;d.nb=g("ntnb").checked}
+document.addEventListener("submit",e=>{e.preventDefault();
+  if(e.target.id==="fLogin"){const v=$("#email").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.edu\.tw$/i.test(v)){$("#email").classList.add("err");const h=$("#eh");h.textContent="請使用 .edu.tw 結尾的學校信箱。";h.className="help err";$("#email").focus();return}
+    S.pendingEmail=v;S.code=String(Math.floor(100000+Math.random()*900000));save();go("verify")}
+  if(e.target.id==="fCode"){const v=$("#code").value.trim();if(v!==S.code){$("#code").classList.add("err");const h=$("#ch");h.textContent="驗證碼不正確，請再確認一次。";h.className="help err";return}
+    const nm=S.pendingEmail.split("@")[0];S.user=S.user||{name:nm.length<=12?nm:nm.slice(0,12),email:S.pendingEmail,dept:"",yr:"",sk:[],exp:"0",h:"4-6",goal:"win",sty:"---",line:"",done:false};S.code=null;save();onb=1;HIST=[];go("onb",null,null,false)}
+  if(e.target.id==="fMsg"){const tx=$("#msg").value.trim();if(!tx)return;const th=S.threads.find(x=>x.id===R.id);th.msgs.push({me:1,tx});save();render();$("#msg").focus();
+    if(!th.replied){th.replied=true;const t=team(th.t),p=per(t.m.find(id=>id!=="me"));setTimeout(()=>{th.msgs.push({who:p.name,tx:"收到！我先開一個共用雲端資料夾，把比賽簡章放進去。"});save();if(R.v==="chat"&&R.id===th.id)render();else{th.unread=true;S.unread=S.threads.filter(x=>x.unread).length;save();render()}},1800)}}
+});
+document.addEventListener("toggle",e=>{if(e.target.id==="sodet")draft.so=e.target.open},true);
+document.addEventListener("input",e=>{if(e.target.id==="code"&&e.target.value.trim().length===6){e.target.form.requestSubmit();return}if(e.target.id==="q"){draft.q=e.target.value;const pos=e.target.selectionStart;render();const q=$("#q");q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}
+  if(e.target.classList.contains("err")){e.target.classList.remove("err");const h=e.target.parentElement.querySelector(".help.err");if(h)h.classList.remove("err")}});
+$("#scrim").addEventListener("click",e=>{if(e.target.id==="scrim")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+render();
+}
+</script>
+</body>
+</html>

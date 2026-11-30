@@ -1,0 +1,66 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>ProjectLink</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--canvas); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .brand { fill:var(--brand); }
+  .tint { fill:var(--brand-soft); }
+  .deep { fill:var(--ink); }
+  .acc { fill:var(--accent); }
+  .blk { rx:var(--radius-lg); }
+  .bdg { rx:var(--radius-sm); }
+  .dot { fill:var(--brand); }
+  .dot.cut { fill:var(--brand-soft); }
+  .dot.on-ink { fill:var(--canvas); }
+  .link { fill:var(--brand); rx:2px; }
+  .link.cut { fill:var(--brand-soft); }
+  .words { position:absolute; left:32px; bottom:32px; max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:64px; line-height:.95; font-weight:600; letter-spacing:-.01em; color:var(--ink); }
+  .tag { margin:16px 0 0 2px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      brand 144×240 slab bled off the top (identity, largest) · brand-soft 168×192 tint · ink 136×224 bleeding off the right edge · accent 64×24 once (it only ever means "needs attention") — ≈35% of 960×288
+  arrangement one tall brand slab with satellites, bottoms on one line space-5 above the edge, space-4 gutters
+  pattern     literal motif from the README's "nối hai điểm": discs (space-3 diameter, rx half) at a space-6 pitch, some joined by space-1-tall links, thinning upward over the tint; two linked discs cut into the slab, one lone canvas disc on ink = "còn thiếu một người"
+  scales      sides space-4 multiples; gutters space-4; pitch space-6 (32); disc 12 = space-3; link height space-1; corners radius-lg, badge radius-sm
+-->
+<rect class="brand blk" x="24" y="-16" width="144" height="240" rx="16"/>
+<rect class="acc bdg" x="24" y="240" width="64" height="24" rx="6"/>
+<rect class="tint blk" x="184" y="72" width="168" height="192" rx="16"/>
+<rect class="deep blk" x="368" y="40" width="136" height="224" rx="16"/>
+<rect class="link cut" x="64" y="178" width="32" height="4" rx="2"/>
+<circle class="dot cut" cx="64" cy="180" r="6"/><circle class="dot cut" cx="96" cy="180" r="6"/>
+<circle class="dot cut" cx="80" cy="148" r="6"/>
+<rect class="link" x="208" y="238" width="32" height="4" rx="2"/>
+<rect class="link" x="272" y="238" width="32" height="4" rx="2"/>
+<rect class="link" x="240" y="206" width="64" height="4" rx="2"/>
+<rect class="link" x="208" y="174" width="32" height="4" rx="2"/>
+<rect class="link" x="304" y="174" width="32" height="4" rx="2"/>
+<rect class="link" x="240" y="142" width="32" height="4" rx="2"/>
+<circle class="dot" cx="208" cy="240" r="6"/><circle class="dot" cx="240" cy="240" r="6"/><circle class="dot" cx="272" cy="240" r="6"/><circle class="dot" cx="304" cy="240" r="6"/><circle class="dot" cx="336" cy="240" r="6"/>
+<circle class="dot" cx="208" cy="208" r="6"/><circle class="dot" cx="240" cy="208" r="6"/><circle class="dot" cx="272" cy="208" r="6"/><circle class="dot" cx="304" cy="208" r="6"/>
+<circle class="dot" cx="208" cy="176" r="6"/><circle class="dot" cx="240" cy="176" r="6"/><circle class="dot" cx="304" cy="176" r="6"/><circle class="dot" cx="336" cy="176" r="6"/>
+<circle class="dot" cx="240" cy="144" r="6"/><circle class="dot" cx="272" cy="144" r="6"/>
+<circle class="dot" cx="272" cy="112" r="6"/>
+<circle class="dot on-ink" cx="400" cy="232" r="6"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">ProjectLink</h1>
+<p class="tag">讓好點子找到對的人</p>
+</div>
+</div>
+</body>
+</html>
